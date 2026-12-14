@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,7 +27,10 @@
             $whatsappClean = '91' . $whatsappClean;
         }
         $phoneDisplay = $siteSettings['phone'] ?? '9433053668';
+        $callDisplay = $siteSettings['call_number'] ?? '9432430360';
         $emailDisplay = $siteSettings['email'] ?? 'debrupautomobile@gmail.com';
+        $domainDisplay = $siteSettings['domain'] ?? 'debrupautomobile.com';
+        $currentLocale = app()->getLocale();
     @endphp
 
     <!-- TOP UTILITY STRIP -->
@@ -35,24 +38,30 @@
         <div class="container">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <div class="d-flex flex-wrap align-items-center gap-3">
-                    <a href="mailto:{{ $emailDisplay }}">
-                        <i class="fa-solid fa-envelope text-warning me-1"></i> {{ $emailDisplay }}
+                    <a href="https://wa.me/{{ $whatsappClean }}" target="_blank" rel="noopener" title="WhatsApp & Contact">
+                        <i class="fa-brands fa-whatsapp text-success me-1"></i> {{ $phoneDisplay }}
                     </a>
-                    <a href="tel:{{ $phoneDisplay }}">
-                        <i class="fa-solid fa-phone text-warning me-1"></i> {{ $phoneDisplay }}
+                    <a href="tel:{{ $callDisplay }}" title="Order Phone Line">
+                        <i class="fa-solid fa-phone text-danger me-1"></i> {{ $callDisplay }}
                     </a>
-                    @if(!empty($siteSettings['address']))
-                        <span class="d-none d-lg-inline">
-                            <i class="fa-solid fa-location-dot text-info me-1"></i> {{ $siteSettings['address'] }}
-                        </span>
-                    @endif
+                    <a href="mailto:{{ $emailDisplay }}" class="d-none d-sm-inline">
+                        <i class="fa-solid fa-envelope text-danger me-1"></i> {{ $emailDisplay }}
+                    </a>
+                    <span class="d-none d-xl-inline text-white-50">
+                        <i class="fa-solid fa-location-dot text-danger me-1"></i> {{ $siteSettings['address'] ?? 'Kolkata, West Bengal' }}
+                    </span>
                 </div>
-                <div class="d-flex align-items-center gap-3">
+                <div class="d-flex align-items-center gap-2 gap-md-3">
+                    <span class="gst-pill d-none d-lg-inline-block">{{ __('Retail + Wholesale') }}</span>
                     @if(!empty($siteSettings['gst_number']))
                         <span class="gst-pill d-none d-md-inline-block">GST: {{ $siteSettings['gst_number'] }}</span>
                     @endif
+                    <div class="lang-switcher-pill" aria-label="Language Switcher">
+                        <a href="{{ route('language.switch', 'en') }}" class="{{ $currentLocale === 'en' ? 'active' : '' }}">EN</a>
+                        <a href="{{ route('language.switch', 'bn') }}" class="{{ $currentLocale === 'bn' ? 'active' : '' }}">বাংলা</a>
+                    </div>
                     <a href="{{ route('admin.login') }}" class="fw-semibold">
-                        <i class="fa-solid fa-user-shield text-warning me-1"></i> Admin Portal
+                        <i class="fa-solid fa-user-shield text-danger me-1"></i> {{ __('Admin Portal') }}
                     </a>
                 </div>
             </div>
@@ -75,7 +84,7 @@
                         DEBRUP <span>AUTOMOBILE</span>
                     </div>
                     <div class="brand-subtitle">
-                        {{ Str::limit($siteSettings['site_tagline'] ?? 'Auto Care & Genuine Parts', 36) }}
+                        {{ $domainDisplay }} • {{ __('Retail + Wholesale') }}
                     </div>
                 </div>
             </a>
@@ -87,22 +96,22 @@
             <div class="collapse navbar-collapse" id="mainNavCollapse">
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-1 mt-3 mt-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a>
+                        <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">{{ __('Home') }}</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">About Us</a>
+                        <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">{{ __('About Us') }}</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}" href="{{ route('products.index') }}">Products</a>
+                        <a class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}" href="{{ route('products.index') }}">{{ __('Products') }}</a>
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle {{ request()->routeIs('categories.*') ? 'active' : '' }}" href="{{ route('categories.index') }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Categories
+                            {{ __('Categories') }}
                         </a>
                         <ul class="dropdown-menu">
                             <li>
                                 <a class="dropdown-item fw-bold text-primary" href="{{ route('categories.index') }}">
-                                    <span><i class="fa-solid fa-border-all me-2"></i>All Categories</span>
+                                    <span><i class="fa-solid fa-border-all me-2 text-danger"></i>{{ __('All Categories') }}</span>
                                     <i class="fa-solid fa-arrow-right small"></i>
                                 </a>
                             </li>
@@ -110,7 +119,7 @@
                             @foreach($navCategories as $cat)
                                 <li>
                                     <a class="dropdown-item" href="{{ route('categories.show', $cat->slug) }}">
-                                        <span><i class="{{ $cat->icon ?: 'fa-solid fa-gears' }} text-warning me-2"></i>{{ $cat->name }}</span>
+                                        <span><i class="{{ $cat->icon ?: 'fa-solid fa-gears' }} text-danger me-2"></i>{{ $cat->name }}</span>
                                         <span class="badge bg-primary-subtle text-primary rounded-pill">{{ $cat->active_products_count }}</span>
                                     </a>
                                 </li>
@@ -118,14 +127,14 @@
                         </ul>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('gallery') ? 'active' : '' }}" href="{{ route('gallery') }}">Gallery</a>
+                        <a class="nav-link {{ request()->routeIs('gallery') ? 'active' : '' }}" href="{{ route('gallery') }}">{{ __('Gallery') }}</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('contact.*') ? 'active' : '' }}" href="{{ route('contact.index') }}">Contact Us</a>
+                        <a class="nav-link {{ request()->routeIs('contact.*') ? 'active' : '' }}" href="{{ route('contact.index') }}">{{ __('Contact Us') }}</a>
                     </li>
                     <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
                         <a class="btn btn-da-accent btn-sm px-3 py-2 w-100" href="{{ route('booking.create') }}">
-                            <i class="fa-solid fa-calendar-check me-1"></i> Book / Enquiry
+                            <i class="fa-solid fa-calendar-check me-1"></i> {{ __('Book / Enquiry') }}
                         </a>
                     </li>
                 </ul>
@@ -177,25 +186,25 @@
                 </div>
 
                 <div class="col-lg-2 col-md-6">
-                    <h5>Quick Links</h5>
+                    <h5>{{ __('Quick Links') }}</h5>
                     <ul class="list-unstyled d-grid gap-2 small">
-                        <li><a href="{{ route('home') }}"><i class="fa-solid fa-angle-right text-warning me-2"></i>Home</a></li>
-                        <li><a href="{{ route('about') }}"><i class="fa-solid fa-angle-right text-warning me-2"></i>About Us</a></li>
-                        <li><a href="{{ route('products.index') }}"><i class="fa-solid fa-angle-right text-warning me-2"></i>All Products</a></li>
-                        <li><a href="{{ route('categories.index') }}"><i class="fa-solid fa-angle-right text-warning me-2"></i>Categories</a></li>
-                        <li><a href="{{ route('gallery') }}"><i class="fa-solid fa-angle-right text-warning me-2"></i>Gallery</a></li>
-                        <li><a href="{{ route('booking.create') }}"><i class="fa-solid fa-angle-right text-warning me-2"></i>Book / Enquiry</a></li>
-                        <li><a href="{{ route('contact.index') }}"><i class="fa-solid fa-angle-right text-warning me-2"></i>Contact Us</a></li>
+                        <li><a href="{{ route('home') }}"><i class="fa-solid fa-angle-right text-danger me-2"></i>{{ __('Home') }}</a></li>
+                        <li><a href="{{ route('about') }}"><i class="fa-solid fa-angle-right text-danger me-2"></i>{{ __('About Us') }}</a></li>
+                        <li><a href="{{ route('products.index') }}"><i class="fa-solid fa-angle-right text-danger me-2"></i>{{ __('Products') }}</a></li>
+                        <li><a href="{{ route('categories.index') }}"><i class="fa-solid fa-angle-right text-danger me-2"></i>{{ __('Categories') }}</a></li>
+                        <li><a href="{{ route('gallery') }}"><i class="fa-solid fa-angle-right text-danger me-2"></i>{{ __('Gallery') }}</a></li>
+                        <li><a href="{{ route('booking.create') }}"><i class="fa-solid fa-angle-right text-danger me-2"></i>{{ __('Book / Enquiry') }}</a></li>
+                        <li><a href="{{ route('contact.index') }}"><i class="fa-solid fa-angle-right text-danger me-2"></i>{{ __('Contact Us') }}</a></li>
                     </ul>
                 </div>
 
                 <div class="col-lg-3 col-md-6">
-                    <h5>Product Categories</h5>
+                    <h5>{{ __('Product Categories') }}</h5>
                     <ul class="list-unstyled d-grid gap-2 small">
                         @foreach($navCategories->take(6) as $cat)
                             <li>
                                 <a href="{{ route('categories.show', $cat->slug) }}">
-                                    <i class="fa-solid fa-angle-right text-info me-2"></i>{{ $cat->name }}
+                                    <i class="fa-solid fa-angle-right text-danger me-2"></i>{{ $cat->name }}
                                 </a>
                             </li>
                         @endforeach
@@ -203,30 +212,34 @@
                 </div>
 
                 <div class="col-lg-3 col-md-6">
-                    <h5>Contact Details</h5>
+                    <h5>{{ __('Contact Details') }}</h5>
                     <ul class="list-unstyled d-grid gap-2 small">
                         <li class="d-flex gap-2">
-                            <i class="fa-solid fa-location-dot text-warning mt-1"></i>
+                            <i class="fa-solid fa-globe text-danger mt-1"></i>
+                            <span>{{ $domainDisplay }} ({{ __('Retail + Wholesale') }})</span>
+                        </li>
+                        <li class="d-flex gap-2">
+                            <i class="fa-solid fa-location-dot text-danger mt-1"></i>
                             <span>{{ $siteSettings['address'] ?? 'Kolkata - 700091, West Bengal, India' }}</span>
                         </li>
                         <li class="d-flex gap-2">
                             <i class="fa-brands fa-whatsapp text-success mt-1"></i>
-                            <span>WhatsApp: <a href="https://wa.me/{{ $whatsappClean }}" target="_blank" rel="noopener" class="fw-bold text-white">{{ $phoneDisplay }}</a></span>
+                            <span>{{ __('WhatsApp') }} / Contact: <a href="https://wa.me/{{ $whatsappClean }}" target="_blank" rel="noopener" class="fw-bold text-white">{{ $phoneDisplay }}</a></span>
                         </li>
-                        @if(!empty($siteSettings['call_number']))
+                        @if(!empty($callDisplay))
                             <li class="d-flex gap-2">
-                                <i class="fa-solid fa-phone text-info mt-1"></i>
-                                <span>Call: <a href="tel:{{ $siteSettings['call_number'] }}" class="text-white">{{ $siteSettings['call_number'] }}</a></span>
+                                <i class="fa-solid fa-phone text-danger mt-1"></i>
+                                <span>Phone: <a href="tel:{{ $callDisplay }}" class="fw-bold text-white">{{ $callDisplay }}</a></span>
                             </li>
                         @endif
                         @if(!empty($siteSettings['counter_number']))
                             <li class="d-flex gap-2">
-                                <i class="fa-solid fa-headset text-warning mt-1"></i>
+                                <i class="fa-solid fa-headset text-danger mt-1"></i>
                                 <span>Counter: <a href="tel:{{ $siteSettings['counter_number'] }}" class="text-white">{{ $siteSettings['counter_number'] }}</a></span>
                             </li>
                         @endif
                         <li class="d-flex gap-2">
-                            <i class="fa-solid fa-envelope text-warning mt-1"></i>
+                            <i class="fa-solid fa-envelope text-danger mt-1"></i>
                             <a href="mailto:{{ $emailDisplay }}">{{ $emailDisplay }}</a>
                         </li>
                     </ul>

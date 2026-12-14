@@ -19,7 +19,7 @@
                 </ol>
             </nav>
             <h1 class="display-6 fw-extrabold mb-2">Contact DEBRUP AUTOMOBILE SOLUTION</h1>
-            <p class="mb-0 text-white-50">Reach our Kolkata Parts Counter, Technical Helpline, or WhatsApp Desk directly.</p>
+            <p class="mb-0 text-white-50">{{ $siteSettings['domain'] ?? 'debrupautomobile.com' }} • {{ __('Retail + Wholesale') }} • {{ __('Car, Bus & Truck Spare Parts') }} — Kolkata, West Bengal</p>
         </div>
     </section>
 

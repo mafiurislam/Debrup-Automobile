@@ -124,4 +124,18 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         }
     }
+
+    // Quick WhatsApp Order builder in Hero Search Dock
+    const quickWaBtn = document.getElementById('quickWaOrderBtn');
+    const quickWaInput = document.getElementById('quickWaPartInput');
+    if (quickWaBtn) {
+        quickWaBtn.addEventListener('click', function () {
+            const waNumber = quickWaBtn.getAttribute('data-wa-number') || '919433053668';
+            const partText = quickWaInput && quickWaInput.value.trim()
+                ? quickWaInput.value.trim()
+                : 'Car / Bus / Truck Spare Parts Enquiry';
+            const msg = `Hello DEBRUP AUTOMOBILE SOLUTION (debrupautomobile.com), I want to enquire/order: ${partText}`;
+            window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+        });
+    }
 });

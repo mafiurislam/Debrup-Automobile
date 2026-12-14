@@ -17,9 +17,38 @@ class ProductController extends Controller
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', '%' . $search . '%')
                     ->orWhere('short_description', 'like', '%' . $search . '%')
+                    ->orWhere('details', 'like', '%' . $search . '%')
                     ->orWhere('sku', 'like', '%' . $search . '%')
                     ->orWhere('vehicle_compatibility', 'like', '%' . $search . '%');
             });
+        }
+
+        if ($maker = trim((string) $request->input('maker'))) {
+            $query->where(function ($q) use ($maker) {
+                $q->where('vehicle_compatibility', 'like', '%' . $maker . '%')
+                    ->orWhere('name', 'like', '%' . $maker . '%')
+                    ->orWhere('short_description', 'like', '%' . $maker . '%')
+                    ->orWhere('details', 'like', '%' . $maker . '%');
+            });
+        }
+
+        if ($vehicleType = strtolower(trim((string) $request->input('vehicle_type')))) {
+            $typeKeywords = match ($vehicleType) {
+                'car' => ['Car', 'SUV', 'Sedan', 'Compact', 'Maruti', 'Hyundai', 'Honda', 'Toyota'],
+                'bus' => ['Bus', 'Coach', 'B7R', 'B9R', 'B11R', 'Luxury Coach'],
+                'truck' => ['Truck', 'Tipper', 'Commercial', 'FH', 'FM', 'FMX', 'Axle', 'Heavy Diesel', 'Fleet'],
+                default => [],
+            };
+
+            if (! empty($typeKeywords)) {
+                $query->where(function ($q) use ($typeKeywords) {
+                    foreach ($typeKeywords as $kw) {
+                        $q->orWhere('vehicle_compatibility', 'like', '%' . $kw . '%')
+                            ->orWhere('name', 'like', '%' . $kw . '%')
+                            ->orWhere('short_description', 'like', '%' . $kw . '%');
+                    }
+                });
+            }
         }
 
         $activeCategory = null;

@@ -23,12 +23,22 @@
             <!-- Search, Category Filter & Sort Toolbar -->
             <div class="bg-white rounded-4 shadow-sm border p-3 p-md-4 mb-4">
                 <form action="{{ route('products.index') }}" method="GET" class="row g-3 align-items-end">
-                    <div class="col-lg-4 col-md-6">
-                        <label class="form-label small fw-bold text-primary mb-1">Search by Product Name / SKU</label>
+                    <div class="col-lg-3 col-md-6">
+                        <label class="form-label small fw-bold text-primary mb-1">{{ __('Search by Part / OEM') }}</label>
                         <div class="input-group">
                             <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
-                            <input type="text" name="search" value="{{ request('search') }}" class="form-control border-start-0" placeholder="Search spare parts...">
+                            <input type="text" name="search" value="{{ request('search') }}" class="form-control border-start-0" placeholder="Search spare parts, SKU, maker...">
                         </div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+                        <label class="form-label small fw-bold text-primary mb-1">{{ __('Vehicle Type') }}</label>
+                        <select name="vehicle_type" class="form-select">
+                            <option value="">{{ __('All') }} (Car/Bus/Truck)</option>
+                            <option value="car" {{ request('vehicle_type') === 'car' ? 'selected' : '' }}>{{ __('Car Spare Parts') }}</option>
+                            <option value="bus" {{ request('vehicle_type') === 'bus' ? 'selected' : '' }}>{{ __('Bus & Coach Spare Parts') }}</option>
+                            <option value="truck" {{ request('vehicle_type') === 'truck' ? 'selected' : '' }}>{{ __('Truck & Heavy Commercial') }}</option>
+                        </select>
                     </div>
 
                     <div class="col-lg-3 col-md-6">
@@ -43,7 +53,7 @@
                         </select>
                     </div>
 
-                    <div class="col-lg-3 col-md-6">
+                    <div class="col-lg-2 col-md-6">
                         <label class="form-label small fw-bold text-primary mb-1">Sort By</label>
                         <select name="sort" class="form-select">
                             <option value="latest" {{ $sort === 'latest' ? 'selected' : '' }}>Latest Arrivals</option>
@@ -57,7 +67,7 @@
                         <button type="submit" class="btn btn-da-royal flex-fill py-2">
                             <i class="fa-solid fa-filter me-1"></i>Apply
                         </button>
-                        @if(request()->hasAny(['search', 'category', 'sort']))
+                        @if(request()->hasAny(['search', 'category', 'sort', 'vehicle_type', 'maker']))
                             <a href="{{ route('products.index') }}" class="btn btn-outline-secondary py-2" title="Reset Filters">
                                 <i class="fa-solid fa-rotate-left"></i>
                             </a>

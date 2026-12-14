@@ -39,19 +39,19 @@
         <div class="product-card-footer">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <div>
-                    <div class="small text-muted" style="font-size:0.72rem;">Price / Amount</div>
+                    <div class="small text-muted" style="font-size:0.72rem;">{{ __('Price / Amount') }}</div>
                     <div class="product-price-tag">{{ $product->formatted_price }}</div>
                 </div>
                 <span class="badge bg-success-subtle text-success rounded-pill px-2 py-1">
-                    <i class="fa-solid fa-circle-check me-1"></i>In Stock
+                    <i class="fa-solid fa-circle-check me-1"></i>{{ __('In Stock') }}
                 </span>
             </div>
             <div class="d-grid gap-2 d-sm-flex">
                 <a href="{{ route('products.show', $product->slug) }}" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold flex-fill">
-                    <i class="fa-solid fa-eye me-1"></i>View Details
+                    <i class="fa-solid fa-eye me-1"></i>{{ __('View Details') }}
                 </a>
                 <a href="{{ route('booking.create', ['product' => $product->slug]) }}" class="btn btn-da-accent btn-sm flex-fill">
-                    <i class="fa-solid fa-calendar-check me-1"></i>Book Now
+                    <i class="fa-solid fa-calendar-check me-1"></i>{{ __('Book Now') }}
                 </a>
             </div>
         </div>

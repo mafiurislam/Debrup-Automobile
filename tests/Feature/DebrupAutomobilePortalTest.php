@@ -240,4 +240,33 @@ class DebrupAutomobilePortalTest extends TestCase
             'admin_notes' => 'Stock reserved at Kolkata counter.',
         ]);
     }
+
+    public function test_homepage_contains_boodmo_sections_contacts_and_language_switcher(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('debrupautomobile.com')
+            ->assertSee('9433053668')
+            ->assertSee('9432430360')
+            ->assertSee('Search by Category')
+            ->assertSee('Search by Vehicle Type & Popular Makers')
+            ->assertSee('Current Offers')
+            ->assertSee('Brands We Trust');
+
+        $this->get('/language/bn')->assertRedirect();
+        $this->get('/')->assertOk()->assertSee('স্পেয়ার পার্টস');
+
+        $this->get('/language/en')->assertRedirect();
+        $this->get('/')->assertOk()->assertSee('Search by Category');
+    }
+
+    public function test_products_filter_by_vehicle_type_and_maker(): void
+    {
+        $this->get('/products?vehicle_type=bus&maker=Volvo')
+            ->assertOk()
+            ->assertSee('Volvo Heavy-Duty Water Pump');
+
+        $this->get('/products?vehicle_type=car')
+            ->assertOk();
+    }
 }
