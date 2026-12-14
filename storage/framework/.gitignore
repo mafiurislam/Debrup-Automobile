@@ -7,3 +7,5 @@ routes.php
 routes.scanned.php
 schedule-*
 services.json
+.portal_bootstrapped
+.portal_bootstrap.lock
