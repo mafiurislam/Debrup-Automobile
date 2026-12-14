@@ -1,0 +1,14 @@
+*
+!.gitignore
+!seed/
+!seed/**
+!products/
+!products/.gitkeep
+!categories/
+!categories/.gitkeep
+!banners/
+!banners/.gitkeep
+!gallery/
+!gallery/.gitkeep
+!branding/
+!branding/.gitkeep
