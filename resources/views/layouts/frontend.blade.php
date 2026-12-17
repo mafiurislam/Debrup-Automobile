@@ -38,15 +38,15 @@
     <!-- TOP UTILITY STRIP -->
     <div class="top-utility-bar">
         <div class="container">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                <div class="d-flex flex-wrap align-items-center gap-3">
-                    <a href="https://wa.me/{{ $whatsappClean }}" target="_blank" rel="noopener" title="WhatsApp & Contact">
+            <div class="d-flex flex-wrap justify-content-end justify-content-md-between align-items-center gap-2">
+                <div class="d-none d-md-flex flex-wrap align-items-center gap-3">
+                    <a href="https://wa.me/{{ $whatsappClean }}" target="_blank" rel="noopener" title="WhatsApp & Contact" class="d-none d-md-inline">
                         <i class="fa-brands fa-whatsapp text-success me-1"></i> {{ $phoneDisplay }}
                     </a>
-                    <a href="tel:{{ $callDisplay }}" title="Order Phone Line">
+                    <a href="tel:{{ $callDisplay }}" title="Order Phone Line" class="d-none d-md-inline">
                         <i class="fa-solid fa-phone text-danger me-1"></i> {{ $callDisplay }}
                     </a>
-                    <a href="mailto:{{ $emailDisplay }}" class="d-none d-sm-inline">
+                    <a href="mailto:{{ $emailDisplay }}" class="d-none d-md-inline">
                         <i class="fa-solid fa-envelope text-danger me-1"></i> {{ $emailDisplay }}
                     </a>
                     <span class="d-none d-xl-inline text-white-50">
@@ -62,7 +62,7 @@
                         <a href="{{ route('language.switch', 'en') }}" class="{{ $currentLocale === 'en' ? 'active' : '' }}">EN</a>
                         <a href="{{ route('language.switch', 'bn') }}" class="{{ $currentLocale === 'bn' ? 'active' : '' }}">বাংলা</a>
                     </div>
-                    <a href="{{ route('admin.login') }}" class="fw-semibold">
+                    <a href="{{ route('admin.login') }}" class="fw-semibold d-none d-md-inline">
                         <i class="fa-solid fa-user-shield text-danger me-1"></i> {{ __('Admin Portal') }}
                     </a>
                 </div>

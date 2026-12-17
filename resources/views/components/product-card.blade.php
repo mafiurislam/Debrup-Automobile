@@ -100,11 +100,11 @@
                 @endif
             </div>
 
-            <div class="d-flex gap-1 gap-sm-2">
-                <a href="{{ route('products.show', $product->slug) }}" class="btn btn-outline-primary btn-xs rounded-pill fw-semibold flex-fill">
+            <div class="d-grid gap-1">
+                <a href="{{ route('products.show', $product->slug) }}" class="btn btn-outline-primary btn-xs rounded-pill fw-semibold w-100">
                     <i class="fa-solid fa-eye me-1"></i>{{ __('Details') }}
                 </a>
-                <a href="{{ route('booking.create', ['product' => $product->slug]) }}" class="btn btn-da-accent btn-xs flex-fill">
+                <a href="{{ route('booking.create', ['product' => $product->slug]) }}" class="btn btn-da-accent btn-xs w-100">
                     <i class="fa-solid fa-calendar-check me-1"></i>{{ __('Book Now') }}
                 </a>
             </div>

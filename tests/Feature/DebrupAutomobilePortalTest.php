@@ -347,12 +347,16 @@ class DebrupAutomobilePortalTest extends TestCase
             ->assertSee('hero-single-part-fader')
             ->assertDontSee('hero-parts-showcase')
             ->assertSee('col-xl-3 col-lg-4 col-md-6 col-6')
+            ->assertSee('d-none d-md-flex')
+            ->assertSee('d-grid gap-1')
             ->assertSee($product->videos->first()->video_url);
 
         $this->get('/products')
             ->assertOk()
             ->assertDontSee('banner-parts-marquee-track')
-            ->assertSee('col-xl-3 col-lg-4 col-md-6 col-6');
+            ->assertSee('col-xl-3 col-lg-4 col-md-6 col-6')
+            ->assertSee('d-none d-md-flex')
+            ->assertSee('d-grid gap-1');
 
         $this->get(route('products.show', $product->slug))
             ->assertOk()
