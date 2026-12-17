@@ -11,10 +11,10 @@
     @endphp
 
     <x-inner-banner
-        title="Contact DEBRUP AUTOMOBILE SOLUTION"
-        :subtitle="($siteSettings['domain'] ?? 'debrupautomobile.com') . ' • ' . __('Retail + Wholesale') . ' • ' . __('Car, Bus & Truck Spare Parts') . ' — Kolkata, West Bengal'"
-        badge="Phone & WhatsApp Parts Desk"
-        bgImage="seed/hero-bus-highway.jpg">
+        :title="$siteSettings['contact_banner_title'] ?? 'Contact DEBRUP AUTOMOBILE SOLUTION'"
+        :subtitle="$siteSettings['contact_banner_subtitle'] ?? (($siteSettings['domain'] ?? 'debrupautomobile.com') . ' • ' . __('Retail + Wholesale') . ' • ' . __('Car, Bus & Truck Spare Parts') . ' — Kolkata, West Bengal')"
+        :badge="$siteSettings['contact_banner_badge'] ?? 'Phone & WhatsApp Parts Desk'"
+        :bgImage="$siteSettings['contact_banner_image'] ?? 'seed/hero-bus-highway.jpg'">
         <x-slot:breadcrumb>
             <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-warning text-decoration-none">Home</a></li>
             <li class="breadcrumb-item active text-white-50" aria-current="page">Contact Us</li>
@@ -73,8 +73,8 @@
             <div class="row g-4">
                 <div class="col-lg-7">
                     <div class="bg-white rounded-4 border shadow-sm p-4 p-lg-5">
-                        <h2 class="h4 fw-bold text-primary mb-2">Send Your Enquiry</h2>
-                        <p class="text-muted small mb-4">Fill out the form and our automobile parts specialist will respond quickly.</p>
+                        <h2 class="h4 fw-bold text-primary mb-2">{{ $siteSettings['contact_form_title'] ?? 'Send Your Enquiry' }}</h2>
+                        <p class="text-muted small mb-4">{{ $siteSettings['contact_form_subtitle'] ?? 'Fill out the form and our automobile parts specialist will respond quickly.' }}</p>
 
                         @if(session('contact_success'))
                             <div class="alert alert-success border-0 rounded-3 shadow-sm">
@@ -123,7 +123,7 @@
                 <div class="col-lg-5">
                     <div class="bg-white rounded-4 border shadow-sm p-4 h-100 d-flex flex-column justify-content-between">
                         <div>
-                            <h3 class="h5 fw-bold text-primary mb-3"><i class="fa-solid fa-store text-warning me-2"></i>Visit Our Counter</h3>
+                            <h3 class="h5 fw-bold text-primary mb-3"><i class="fa-solid fa-store text-warning me-2"></i>{{ $siteSettings['contact_counter_title'] ?? 'Visit Our Counter' }}</h3>
                             <p class="small text-muted mb-3">
                                 <strong>Address:</strong> {{ $siteSettings['address'] ?? 'Kolkata - 700091, West Bengal, India' }}<br>
                                 <strong>GSTIN:</strong> {{ $siteSettings['gst_number'] ?? '19EKVPS99451Z2' }}<br>

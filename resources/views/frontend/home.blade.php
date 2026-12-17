@@ -136,8 +136,8 @@
         <div class="container">
             <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
                 <div>
-                    <span class="section-kicker"><i class="fa-solid fa-layer-group"></i> {{ __('Search by Category') }}</span>
-                    <h2 class="section-title mb-0">{{ __('Browse Genuine Car, Bus & Truck Parts') }}</h2>
+                    <span class="section-kicker"><i class="fa-solid fa-layer-group"></i> {{ __($siteSettings['home_cat_kicker'] ?? 'Search by Category') }}</span>
+                    <h2 class="section-title mb-0">{{ __($siteSettings['home_cat_title'] ?? 'Browse Genuine Car, Bus & Truck Parts') }}</h2>
                     <div class="section-accent-bar"></div>
                 </div>
                 <div class="d-flex flex-wrap gap-2">
@@ -188,9 +188,9 @@
     <section class="section-pad">
         <div class="container">
             <div class="text-center mb-5">
-                <span class="section-kicker"><i class="fa-solid fa-car-burst"></i> {{ __('Car, Bus & Truck Spare Parts') }}</span>
-                <h2 class="section-title">{{ __('Search by Vehicle Type & Popular Makers') }}</h2>
-                <p class="text-muted small mx-auto" style="max-width: 650px;">Select your vehicle category or maker below to explore OEM and aftermarket spare parts available for Retail & Wholesale in Kolkata, West Bengal.</p>
+                <span class="section-kicker"><i class="fa-solid fa-car-burst"></i> {{ __($siteSettings['home_makers_kicker'] ?? 'Car, Bus & Truck Spare Parts') }}</span>
+                <h2 class="section-title">{{ __($siteSettings['home_makers_title'] ?? 'Search by Vehicle Type & Popular Makers') }}</h2>
+                <p class="text-muted small mx-auto" style="max-width: 650px;">{{ $siteSettings['home_makers_subtitle'] ?? 'Select your vehicle category or maker below to explore OEM and aftermarket spare parts available for Retail & Wholesale in Kolkata, West Bengal.' }}</p>
                 <div class="section-accent-bar mx-auto"></div>
             </div>
 
@@ -247,8 +247,8 @@
         <div class="container">
             <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
                 <div>
-                    <span class="section-kicker"><i class="fa-solid fa-star"></i> {{ __('Top Highlights') }}</span>
-                    <h2 class="section-title mb-0">{{ __('Featured Automobile Products') }}</h2>
+                    <span class="section-kicker"><i class="fa-solid fa-star"></i> {{ __($siteSettings['home_featured_kicker'] ?? 'Top Highlights') }}</span>
+                    <h2 class="section-title mb-0">{{ __($siteSettings['home_featured_title'] ?? 'Featured Automobile Products') }}</h2>
                     <div class="section-accent-bar"></div>
                 </div>
                 <a href="{{ route('products.index') }}" class="btn btn-da-royal">
@@ -279,8 +279,8 @@
         <div class="container">
             <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
                 <div>
-                    <span class="section-kicker"><i class="fa-solid fa-bolt"></i> {{ __('Fresh Inventory') }}</span>
-                    <h2 class="section-title mb-0">{{ __('Latest Arrivals') }}</h2>
+                    <span class="section-kicker"><i class="fa-solid fa-bolt"></i> {{ __($siteSettings['home_latest_kicker'] ?? 'Fresh Inventory') }}</span>
+                    <h2 class="section-title mb-0">{{ __($siteSettings['home_latest_title'] ?? 'Latest Arrivals') }}</h2>
                     <div class="section-accent-bar"></div>
                 </div>
                 <a href="{{ route('products.index', ['sort' => 'latest']) }}" class="btn btn-outline-primary rounded-pill fw-semibold px-4">
@@ -304,8 +304,8 @@
     <section class="section-pad">
         <div class="container">
             <div class="text-center mb-5">
-                <span class="section-kicker"><i class="fa-solid fa-thumbs-up"></i> {{ __('Our Promise') }}</span>
-                <h2 class="section-title">{{ __('Why Choose DEBRUP AUTOMOBILE SOLUTION?') }}</h2>
+                <span class="section-kicker"><i class="fa-solid fa-thumbs-up"></i> {{ __($siteSettings['home_why_kicker'] ?? 'Our Promise') }}</span>
+                <h2 class="section-title">{{ __($siteSettings['home_why_title'] ?? 'Why Choose DEBRUP AUTOMOBILE SOLUTION?') }}</h2>
                 <div class="section-accent-bar mx-auto"></div>
             </div>
 
@@ -315,8 +315,8 @@
                         <div class="why-icon-circle" style="background: linear-gradient(135deg, #111318, #B91C1C);">
                             <i class="fa-solid fa-screwdriver-wrench"></i>
                         </div>
-                        <h3 class="h5 fw-bold text-primary mb-2">Car, Bus & Truck Experts</h3>
-                        <p class="small text-muted mb-0 lh-lg">Complete mechanical, electrical diagnostics, AC repair & genuine spare parts for Volvo buses, commercial trucks, and passenger cars.</p>
+                        <h3 class="h5 fw-bold text-primary mb-2">{{ $siteSettings['why_1_title'] ?? 'Car, Bus & Truck Experts' }}</h3>
+                        <p class="small text-muted mb-0 lh-lg">{{ $siteSettings['why_1_desc'] ?? 'Complete mechanical, electrical diagnostics, AC repair & genuine spare parts for Volvo buses, commercial trucks, and passenger cars.' }}</p>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6">
@@ -324,8 +324,8 @@
                         <div class="why-icon-circle" style="background: linear-gradient(135deg, #DC2626, #991B1B);">
                             <i class="fa-solid fa-certificate"></i>
                         </div>
-                        <h3 class="h5 fw-bold text-primary mb-2">Retail + Wholesale Pricing</h3>
-                        <p class="small text-muted mb-0 lh-lg">100% authentic, GST-billed OEM & quality aftermarket spares available for single retail buyers and bulk wholesale orders.</p>
+                        <h3 class="h5 fw-bold text-primary mb-2">{{ $siteSettings['why_2_title'] ?? 'Retail + Wholesale Pricing' }}</h3>
+                        <p class="small text-muted mb-0 lh-lg">{{ $siteSettings['why_2_desc'] ?? '100% authentic, GST-billed OEM & quality aftermarket spares available for single retail buyers and bulk wholesale orders.' }}</p>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6">
@@ -333,8 +333,8 @@
                         <div class="why-icon-circle" style="background: linear-gradient(135deg, #07080C, #374151);">
                             <i class="fa-solid fa-calendar-check"></i>
                         </div>
-                        <h3 class="h5 fw-bold text-primary mb-2">Phone & WhatsApp Order</h3>
-                        <p class="small text-muted mb-0 lh-lg">Instant part confirmation & order booking via Phone ({{ $callDisplay }}), WhatsApp ({{ $phoneDisplay }}), or online enquiry form.</p>
+                        <h3 class="h5 fw-bold text-primary mb-2">{{ $siteSettings['why_3_title'] ?? 'Phone & WhatsApp Order' }}</h3>
+                        <p class="small text-muted mb-0 lh-lg">{{ $siteSettings['why_3_desc'] ?? "Instant part confirmation & order booking via Phone ({$callDisplay}), WhatsApp ({$phoneDisplay}), or online enquiry form." }}</p>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6">
@@ -342,8 +342,8 @@
                         <div class="why-icon-circle" style="background: linear-gradient(135deg, #16A34A, #22C55E);">
                             <i class="fa-solid fa-headset"></i>
                         </div>
-                        <h3 class="h5 fw-bold text-primary mb-2">Kolkata Dispatch & Support</h3>
-                        <p class="small text-muted mb-0 lh-lg">Fast counter pickup in Kolkata, West Bengal and contract-based fleet maintenance across Eastern India.</p>
+                        <h3 class="h5 fw-bold text-primary mb-2">{{ $siteSettings['why_4_title'] ?? 'Kolkata Dispatch & Support' }}</h3>
+                        <p class="small text-muted mb-0 lh-lg">{{ $siteSettings['why_4_desc'] ?? 'Fast counter pickup in Kolkata, West Bengal and contract-based fleet maintenance across Eastern India.' }}</p>
                     </div>
                 </div>
             </div>
@@ -361,11 +361,11 @@
                          style="background: linear-gradient(135deg, #07080C 0%, #14171F 55%, #991B1B 100%); box-shadow: 0 18px 40px rgba(7, 8, 12, 0.25);">
                         <div>
                             <span class="badge bg-danger text-white rounded-pill px-3 py-2 fw-bold mb-3">
-                                <i class="fa-solid fa-phone-volume me-1"></i> {{ __('Order via Phone & WhatsApp') }}
+                                <i class="fa-solid fa-phone-volume me-1"></i> {{ __($siteSettings['home_contact_badge'] ?? 'Order via Phone & WhatsApp') }}
                             </span>
-                            <h2 class="h3 fw-extrabold text-white mb-3">{{ __('Contact & Instant Parts Enquiry') }}</h2>
+                            <h2 class="h3 fw-extrabold text-white mb-3">{{ __($siteSettings['home_contact_title'] ?? 'Contact & Instant Parts Enquiry') }}</h2>
                             <p class="text-white-50 small lh-lg mb-4">
-                                Retail & Wholesale orders for Car, Bus ও Truck Spare Parts across Kolkata, West Bengal. Connect directly via Phone or WhatsApp.
+                                {{ $siteSettings['home_contact_subtitle'] ?? 'Retail & Wholesale orders for Car, Bus ও Truck Spare Parts across Kolkata, West Bengal. Connect directly via Phone or WhatsApp.' }}
                             </p>
 
                             <div class="d-grid gap-3">
@@ -430,8 +430,8 @@
 
                 <div class="col-lg-7">
                     <div class="p-4 p-lg-5 rounded-4 bg-white border shadow-sm h-100">
-                        <h3 class="h4 fw-bold text-primary mb-2">{{ __('Send Us a Quick Message') }}</h3>
-                        <p class="text-muted small mb-4">Looking for Retail or Wholesale Car, Bus, or Truck spare parts? Write your part name or vehicle details below.</p>
+                        <h3 class="h4 fw-bold text-primary mb-2">{{ __($siteSettings['home_contact_form_title'] ?? 'Send Us a Quick Message') }}</h3>
+                        <p class="text-muted small mb-4">{{ $siteSettings['home_contact_form_subtitle'] ?? 'Looking for Retail or Wholesale Car, Bus, or Truck spare parts? Write your part name or vehicle details below.' }}</p>
 
                         @if(session('contact_success'))
                             <div class="alert alert-success rounded-3 border-0 shadow-sm">

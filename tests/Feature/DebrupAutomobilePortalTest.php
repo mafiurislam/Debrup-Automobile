@@ -423,4 +423,44 @@ class DebrupAutomobilePortalTest extends TestCase
             ->assertSee('https://x.com/debrupauto')
             ->assertSee('https://linkedin.com/company/debrupauto');
     }
+
+    public function test_admin_page_editor_loads_all_pages_and_saves_section_updates(): void
+    {
+        $admin = User::where('username', 'admin12345')->firstOrFail();
+
+        foreach (['header-footer', 'home', 'about', 'products', 'categories', 'gallery', 'booking-contact'] as $pageSlug) {
+            $this->actingAs($admin)
+                ->get(route('admin.pages.edit', $pageSlug))
+                ->assertOk()
+                ->assertSee('All Website Pages');
+        }
+
+        $this->actingAs($admin)
+            ->post(route('admin.pages.update', 'home'), [
+                'settings' => [
+                    'home_cat_title' => 'Custom Spare Categories Title',
+                    'why_1_title' => 'Custom Volvo & Multi-Brand Experts',
+                ],
+            ])
+            ->assertRedirect(route('admin.pages.edit', 'home'));
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Custom Spare Categories Title')
+            ->assertSee('Custom Volvo & Multi-Brand Experts');
+
+        $this->actingAs($admin)
+            ->post(route('admin.pages.update', 'about'), [
+                'settings' => [
+                    'about_banner_title' => 'Custom About Banner Heading',
+                    'about_expertise_title' => 'Custom Expertise Title',
+                ],
+            ])
+            ->assertRedirect(route('admin.pages.edit', 'about'));
+
+        $this->get('/about')
+            ->assertOk()
+            ->assertSee('Custom About Banner Heading')
+            ->assertSee('Custom Expertise Title');
+    }
 }

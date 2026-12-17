@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\BookingController as AdminBookingController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\GalleryController as AdminGalleryController;
+use App\Http\Controllers\Admin\PageEditorController as AdminPageEditorController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\SettingController as AdminSettingController;
 use App\Http\Controllers\BookingController;
@@ -118,6 +119,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Website Content & Settings
         Route::get('settings', [AdminSettingController::class, 'index'])->name('settings.index');
         Route::post('settings', [AdminSettingController::class, 'update'])->name('settings.update');
+
+        // Page-by-Page & Section-by-Section Website Studio
+        Route::get('pages/{page?}', [AdminPageEditorController::class, 'edit'])->name('pages.edit');
+        Route::post('pages/{page}', [AdminPageEditorController::class, 'update'])->name('pages.update');
 
         // Contact Form Enquiries
         Route::get('messages', [AdminSettingController::class, 'messages'])->name('messages.index');

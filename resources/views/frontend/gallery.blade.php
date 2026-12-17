@@ -4,10 +4,10 @@
 
 @section('content')
     <x-inner-banner
-        title="Automobile & Parts Photo Gallery"
-        subtitle="Click any photograph to open the full-screen high-resolution lightbox viewer."
-        badge="Workshop & Spare Parts Showcase"
-        bgImage="seed/part-workshop-1.jpg">
+        :title="$siteSettings['gallery_banner_title'] ?? 'Automobile & Parts Photo Gallery'"
+        :subtitle="$siteSettings['gallery_banner_subtitle'] ?? 'Click any photograph to open the full-screen high-resolution lightbox viewer.'"
+        :badge="$siteSettings['gallery_banner_badge'] ?? 'Workshop & Spare Parts Showcase'"
+        :bgImage="$siteSettings['gallery_banner_image'] ?? 'seed/part-workshop-1.jpg'">
         <x-slot:breadcrumb>
             <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-warning text-decoration-none">Home</a></li>
             <li class="breadcrumb-item active text-white-50" aria-current="page">Gallery</li>

@@ -23,10 +23,10 @@
     @endphp
 
     <x-inner-banner
-        :title="$selectedProduct ? 'Confirm Your Part Booking' : 'Automobile Spare Parts Booking'"
-        subtitle="Genuine Car, Bus & Truck Spare Parts — Instant WhatsApp Booking Confirmation"
-        badge="Instant WhatsApp Booking"
-        bgImage="seed/volvo-engine-real.jpg">
+        :title="$selectedProduct ? ($siteSettings['booking_banner_title'] ?? 'Confirm Your Part Booking') : 'Automobile Spare Parts Booking'"
+        :subtitle="$siteSettings['booking_banner_subtitle'] ?? 'Genuine Car, Bus & Truck Spare Parts — Instant WhatsApp Booking Confirmation'"
+        :badge="$siteSettings['booking_banner_badge'] ?? 'Instant WhatsApp Booking'"
+        :bgImage="$siteSettings['booking_banner_image'] ?? 'seed/volvo-engine-real.jpg'">
         <x-slot:breadcrumb>
             <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-warning text-decoration-none">Home</a></li>
             <li class="breadcrumb-item active text-white-50" aria-current="page">Booking</li>

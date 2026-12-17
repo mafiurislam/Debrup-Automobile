@@ -4,10 +4,10 @@
 
 @section('content')
     <x-inner-banner
-        title="Automobile Product Categories"
-        subtitle="Explore our specialized spare parts categories for Volvo fleets and all vehicle makes."
-        badge="Spare Parts Directory"
-        bgImage="seed/hero-truck-fleet.jpg">
+        :title="$siteSettings['categories_banner_title'] ?? 'Automobile Product Categories'"
+        :subtitle="$siteSettings['categories_banner_subtitle'] ?? 'Explore our specialized spare parts categories for Volvo fleets and all vehicle makes.'"
+        :badge="$siteSettings['categories_banner_badge'] ?? 'Spare Parts Directory'"
+        :bgImage="$siteSettings['categories_banner_image'] ?? 'seed/hero-truck-fleet.jpg'">
         <x-slot:breadcrumb>
             <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-warning text-decoration-none">Home</a></li>
             <li class="breadcrumb-item active text-white-50" aria-current="page">Categories</li>

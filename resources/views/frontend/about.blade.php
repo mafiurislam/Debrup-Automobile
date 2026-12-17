@@ -4,10 +4,10 @@
 
 @section('content')
     <x-inner-banner
-        :title="'About ' . ($siteSettings['site_short_name'] ?? 'DEBRUP AUTOMOBILE')"
-        :subtitle="$siteSettings['site_tagline'] ?? 'Your Complete Auto Care & Parts Destination.'"
-        badge="Car, Bus & Truck Spare Parts"
-        bgImage="seed/debrup-brand-banner.jpg">
+        :title="$siteSettings['about_banner_title'] ?? ('About ' . ($siteSettings['site_short_name'] ?? 'DEBRUP AUTOMOBILE'))"
+        :subtitle="$siteSettings['about_banner_subtitle'] ?? ($siteSettings['site_tagline'] ?? 'Your Complete Auto Care & Parts Destination.')"
+        :badge="$siteSettings['about_banner_badge'] ?? 'Car, Bus & Truck Spare Parts'"
+        :bgImage="$siteSettings['about_banner_image'] ?? 'seed/debrup-brand-banner.jpg'">
         <x-slot:breadcrumb>
             <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-warning text-decoration-none">Home</a></li>
             <li class="breadcrumb-item active text-white-50" aria-current="page">About Us</li>
@@ -46,8 +46,8 @@
     <section class="section-pad section-sky-band">
         <div class="container">
             <div class="text-center mb-5">
-                <span class="section-kicker"><i class="fa-solid fa-gears"></i> Core Expertise</span>
-                <h2 class="section-title">All Models. All Parts. All Repairs.</h2>
+                <span class="section-kicker"><i class="fa-solid fa-gears"></i> {{ $siteSettings['about_expertise_kicker'] ?? 'Core Expertise' }}</span>
+                <h2 class="section-title">{{ $siteSettings['about_expertise_title'] ?? 'All Models. All Parts. All Repairs.' }}</h2>
                 <div class="section-accent-bar mx-auto"></div>
             </div>
 

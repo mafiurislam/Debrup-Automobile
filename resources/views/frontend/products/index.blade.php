@@ -4,10 +4,10 @@
 
 @section('content')
     <x-inner-banner
-        :title="$activeCategory ? $activeCategory->name : 'All Automobile Spare Parts & Products'"
-        subtitle="Browse genuine Volvo & multi-brand automobile spare parts dynamically loaded from our inventory."
-        badge="Retail & Wholesale Spare Parts"
-        bgImage="seed/hero-engine-studio.jpg">
+        :title="$activeCategory ? $activeCategory->name : ($siteSettings['products_banner_title'] ?? 'All Automobile Spare Parts & Products')"
+        :subtitle="$siteSettings['products_banner_subtitle'] ?? 'Browse genuine Volvo & multi-brand automobile spare parts dynamically loaded from our inventory.'"
+        :badge="$siteSettings['products_banner_badge'] ?? 'Retail & Wholesale Spare Parts'"
+        :bgImage="$siteSettings['products_banner_image'] ?? 'seed/hero-engine-studio.jpg'">
         <x-slot:breadcrumb>
             <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-warning text-decoration-none">Home</a></li>
             <li class="breadcrumb-item active text-white-50" aria-current="page">Products</li>
