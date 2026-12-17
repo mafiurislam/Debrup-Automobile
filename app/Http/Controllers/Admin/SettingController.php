@@ -44,6 +44,9 @@ class SettingController extends Controller
             'facebook_url' => ['nullable', 'string', 'max:255'],
             'instagram_url' => ['nullable', 'string', 'max:255'],
             'youtube_url' => ['nullable', 'string', 'max:255'],
+            'twitter_url' => ['nullable', 'string', 'max:255'],
+            'linkedin_url' => ['nullable', 'string', 'max:255'],
+            'whatsapp_url' => ['nullable', 'string', 'max:255'],
             'logo' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:3072'],
             'about_image' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:5120'],
         ]);
@@ -52,12 +55,19 @@ class SettingController extends Controller
             'site_name', 'site_short_name', 'site_tagline',
             'email', 'phone', 'whatsapp_number', 'call_number', 'counter_number', 'address', 'gst_number', 'working_hours',
             'about_title', 'about_subtitle', 'about_content', 'about_years', 'about_parts_count', 'about_clients_count',
-            'footer_about', 'footer_copyright', 'facebook_url', 'instagram_url', 'youtube_url',
+            'footer_about', 'footer_copyright',
         ];
 
         foreach ($textKeys as $key) {
             if (array_key_exists($key, $validated)) {
                 Setting::setValue($key, $validated[$key] ?? '');
+            }
+        }
+
+        $socialKeys = ['facebook_url', 'instagram_url', 'youtube_url', 'twitter_url', 'linkedin_url', 'whatsapp_url'];
+        foreach ($socialKeys as $socialKey) {
+            if (array_key_exists($socialKey, $validated)) {
+                Setting::setValue($socialKey, Setting::normalizeUrl($validated[$socialKey]), 'social');
             }
         }
 

@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', ($siteSettings['site_name'] ?? 'DEBRUP AUTOMOBILE SOLUTION') . ' — Genuine Automobile Parts & Booking')</title>
+    <link rel="icon" href="{{ \App\Support\MediaStorage::url($siteSettings['logo'] ?? null, 'seed/debrup-logo.png') }}">
     <meta name="description" content="@yield('meta_description', $siteSettings['site_tagline'] ?? 'Your Complete Auto Care & Genuine Spare Parts Destination in Kolkata.')">
+    @yield('meta_tags')
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,22 +73,14 @@
     <!-- STICKY MAIN NAVIGATION -->
     <nav class="navbar navbar-expand-lg main-navbar sticky-top">
         <div class="container">
-            <a class="brand-lockup" href="{{ route('home') }}">
+            <a class="brand-lockup" href="{{ route('home') }}" aria-label="{{ $siteSettings['site_name'] ?? 'DEBRUP AUTOMOBILE SOLUTION' }}">
                 @if(!empty($siteSettings['logo']))
-                    <img src="{{ asset('storage/' . ltrim($siteSettings['logo'], '/')) }}" alt="{{ $siteSettings['site_name'] ?? 'DEBRUP AUTOMOBILE' }}" class="brand-logo-img">
+                    <img src="{{ \App\Support\MediaStorage::url($siteSettings['logo']) }}" alt="{{ $siteSettings['site_name'] ?? 'DEBRUP AUTOMOBILE' }}" class="brand-logo-img">
                 @else
                     <div class="brand-icon-badge">
                         <i class="fa-solid fa-gears"></i>
                     </div>
                 @endif
-                <div>
-                    <div class="brand-title">
-                        DEBRUP <span>AUTOMOBILE</span>
-                    </div>
-                    <div class="brand-subtitle">
-                        {{ $domainDisplay }} • {{ __('Retail + Wholesale') }}
-                    </div>
-                </div>
             </a>
 
             <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavCollapse" aria-controls="mainNavCollapse" aria-expanded="false" aria-label="Toggle navigation">
@@ -152,14 +146,14 @@
         <div class="container pb-4">
             <div class="row g-4">
                 <div class="col-lg-4 col-md-6">
-                    <div class="d-flex align-items-center gap-3 mb-3">
-                        <div class="brand-icon-badge">
-                            <i class="fa-solid fa-gears"></i>
-                        </div>
-                        <div>
-                            <div class="fw-extrabold fs-5 text-white">{{ $siteSettings['site_short_name'] ?? 'DEBRUP AUTOMOBILE' }}</div>
-                            <div class="small text-warning fw-semibold">SOLUTION • KOLKATA</div>
-                        </div>
+                    <div class="mb-3">
+                        @if(!empty($siteSettings['logo']))
+                            <img src="{{ \App\Support\MediaStorage::url($siteSettings['logo']) }}" alt="{{ $siteSettings['site_name'] ?? 'DEBRUP AUTOMOBILE' }}" class="footer-logo-img">
+                        @else
+                            <div class="brand-icon-badge">
+                                <i class="fa-solid fa-gears"></i>
+                            </div>
+                        @endif
                     </div>
                     <p class="small lh-lg mb-3">
                         {{ $siteSettings['footer_about'] ?? 'Your complete auto care and genuine spare parts destination for Volvo commercial fleets and all passenger vehicle makes.' }}
@@ -169,17 +163,41 @@
                             <i class="fa-solid fa-certificate me-1"></i> GSTIN: {{ $siteSettings['gst_number'] }}
                         </div>
                     @endif
-                    <div class="d-flex gap-2">
-                        <a href="{{ $siteSettings['facebook_url'] ?: '#' }}" class="btn btn-sm btn-outline-light rounded-circle" style="width:36px;height:36px;padding:6px;" aria-label="Facebook">
-                            <i class="fa-brands fa-facebook-f"></i>
-                        </a>
-                        <a href="{{ $siteSettings['instagram_url'] ?: '#' }}" class="btn btn-sm btn-outline-light rounded-circle" style="width:36px;height:36px;padding:6px;" aria-label="Instagram">
-                            <i class="fa-brands fa-instagram"></i>
-                        </a>
-                        <a href="{{ $siteSettings['youtube_url'] ?: '#' }}" class="btn btn-sm btn-outline-light rounded-circle" style="width:36px;height:36px;padding:6px;" aria-label="YouTube">
-                            <i class="fa-brands fa-youtube"></i>
-                        </a>
-                        <a href="https://wa.me/{{ $whatsappClean }}" target="_blank" rel="noopener" class="btn btn-sm btn-success rounded-circle" style="width:36px;height:36px;padding:6px;" aria-label="WhatsApp">
+                    @php
+                        $fbUrl = \App\Models\Setting::normalizeUrl($siteSettings['facebook_url'] ?? '');
+                        $igUrl = \App\Models\Setting::normalizeUrl($siteSettings['instagram_url'] ?? '');
+                        $ytUrl = \App\Models\Setting::normalizeUrl($siteSettings['youtube_url'] ?? '');
+                        $xUrl = \App\Models\Setting::normalizeUrl($siteSettings['twitter_url'] ?? '');
+                        $liUrl = \App\Models\Setting::normalizeUrl($siteSettings['linkedin_url'] ?? '');
+                        $waSocialUrl = \App\Models\Setting::normalizeUrl($siteSettings['whatsapp_url'] ?? '') ?: ('https://wa.me/' . $whatsappClean);
+                    @endphp
+                    <div class="d-flex flex-wrap gap-2">
+                        @if($fbUrl)
+                            <a href="{{ $fbUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light rounded-circle" style="width:36px;height:36px;padding:6px;" aria-label="Facebook" title="Facebook">
+                                <i class="fa-brands fa-facebook-f"></i>
+                            </a>
+                        @endif
+                        @if($igUrl)
+                            <a href="{{ $igUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light rounded-circle" style="width:36px;height:36px;padding:6px;" aria-label="Instagram" title="Instagram">
+                                <i class="fa-brands fa-instagram"></i>
+                            </a>
+                        @endif
+                        @if($ytUrl)
+                            <a href="{{ $ytUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light rounded-circle" style="width:36px;height:36px;padding:6px;" aria-label="YouTube" title="YouTube">
+                                <i class="fa-brands fa-youtube"></i>
+                            </a>
+                        @endif
+                        @if($xUrl)
+                            <a href="{{ $xUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light rounded-circle" style="width:36px;height:36px;padding:6px;" aria-label="X (Twitter)" title="X (Twitter)">
+                                <i class="fa-brands fa-x-twitter"></i>
+                            </a>
+                        @endif
+                        @if($liUrl)
+                            <a href="{{ $liUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light rounded-circle" style="width:36px;height:36px;padding:6px;" aria-label="LinkedIn" title="LinkedIn">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </a>
+                        @endif
+                        <a href="{{ $waSocialUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success rounded-circle" style="width:36px;height:36px;padding:6px;" aria-label="WhatsApp" title="WhatsApp">
                             <i class="fa-brands fa-whatsapp"></i>
                         </a>
                     </div>

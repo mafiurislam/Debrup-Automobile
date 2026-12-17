@@ -38,8 +38,8 @@
                         <th style="width:76px;">Photo</th>
                         <th>Product Details</th>
                         <th>Category</th>
-                        <th>Amount</th>
-                        <th>Images</th>
+                        <th>Amount & Qty</th>
+                        <th>Media</th>
                         <th>Featured</th>
                         <th>Status</th>
                         <th class="text-end">Actions</th>
@@ -61,11 +61,21 @@
                             <td>
                                 <span class="badge bg-primary-subtle text-primary rounded-pill">{{ $product->category?->name ?? 'N/A' }}</span>
                             </td>
-                            <td class="fw-bold text-dark">{{ $product->formatted_price }}</td>
+                            <td class="fw-bold text-dark">
+                                {{ $product->formatted_price }}
+                                <div class="small fw-semibold {{ ($product->stock_quantity ?? 0) > 0 ? 'text-success' : 'text-danger' }}">
+                                    Qty: {{ $product->stock_quantity ?? 0 }}
+                                </div>
+                            </td>
                             <td>
                                 <span class="badge {{ $product->images_count >= 5 ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger' }} rounded-pill">
                                     <i class="fa-regular fa-images me-1"></i>{{ $product->images_count }} Photos
                                 </span>
+                                @if(($product->videos_count ?? 0) > 0)
+                                    <span class="badge bg-danger-subtle text-danger rounded-pill mt-1">
+                                        <i class="fa-solid fa-video me-1"></i>{{ $product->videos_count }} Video{{ $product->videos_count > 1 ? 's' : '' }}
+                                    </span>
+                                @endif
                             </td>
                             <td>
                                 <form action="{{ route('admin.products.toggle-featured', $product) }}" method="POST" class="d-inline">

@@ -23,6 +23,7 @@ fi
 # 4. Create all required writable directories & SQLite database file
 mkdir -p database \
     storage/app/public/products \
+    storage/app/public/products/videos \
     storage/app/public/categories \
     storage/app/public/banners \
     storage/app/public/gallery \

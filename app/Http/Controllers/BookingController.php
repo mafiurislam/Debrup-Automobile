@@ -12,15 +12,21 @@ class BookingController extends Controller
 {
     public function create(Request $request): View
     {
-        $products = Product::active()->orderBy('name')->get(['id', 'name', 'slug', 'price', 'featured_image']);
         $selectedProduct = null;
 
         if ($productSlug = $request->query('product')) {
             $selectedProduct = Product::active()
-                ->where('slug', $productSlug)
-                ->orWhere('id', is_numeric($productSlug) ? (int) $productSlug : 0)
+                ->with(['category', 'images', 'videos'])
+                ->where(function ($q) use ($productSlug) {
+                    $q->where('slug', $productSlug)
+                        ->orWhere('id', is_numeric($productSlug) ? (int) $productSlug : 0);
+                })
                 ->first();
         }
+
+        $products = $selectedProduct
+            ? collect([$selectedProduct])
+            : Product::active()->with(['category', 'images', 'videos'])->latest()->take(12)->get();
 
         return view('frontend.booking.create', compact('products', 'selectedProduct'));
     }

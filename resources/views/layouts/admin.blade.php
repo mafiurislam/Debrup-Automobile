@@ -21,13 +21,17 @@
         <!-- LEFT SIDEBAR SLIDING MENU -->
         <aside id="adminSidebar" class="admin-sidebar">
             <a href="{{ route('admin.dashboard') }}" class="admin-sidebar-brand">
-                <div class="admin-brand-icon">
-                    <i class="fa-solid fa-gears"></i>
-                </div>
-                <div>
-                    <div class="fw-extrabold lh-1" style="font-size:1.05rem;">DEBRUP AUTO</div>
-                    <div class="small text-warning" style="font-size:0.72rem;">Admin Control Panel</div>
-                </div>
+                @if(!empty($siteSettings['logo']))
+                    <img src="{{ \App\Support\MediaStorage::url($siteSettings['logo']) }}" alt="Logo" style="height:46px;width:auto;max-width:210px;object-fit:contain;border-radius:10px;background:#fff;padding:4px 8px;">
+                @else
+                    <div class="admin-brand-icon">
+                        <i class="fa-solid fa-gears"></i>
+                    </div>
+                    <div>
+                        <div class="fw-extrabold lh-1" style="font-size:1.05rem;">DEBRUP AUTO</div>
+                        <div class="small text-warning" style="font-size:0.72rem;">Admin Control Panel</div>
+                    </div>
+                @endif
             </a>
 
             <div class="flex-grow-1 pb-4">
@@ -68,6 +72,9 @@
                 </a>
                 <a href="{{ route('admin.settings.index') }}" class="admin-nav-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
                     <span><i class="fa-solid fa-sliders"></i>Site Settings & About</span>
+                </a>
+                <a href="{{ route('admin.settings.index') }}#social-media-links" class="admin-nav-link">
+                    <span><i class="fa-solid fa-share-nodes"></i>Social Media Links</span>
                 </a>
 
                 <div class="sidebar-section-label">Quick Access</div>

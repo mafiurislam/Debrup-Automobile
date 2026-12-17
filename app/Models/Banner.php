@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\MediaStorage;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -38,6 +39,6 @@ class Banner extends Model
 
     public function getImageUrlAttribute(): string
     {
-        return asset('storage/' . ltrim($this->image, '/'));
+        return MediaStorage::url($this->image, 'seed/hero-bus-highway.jpg');
     }
 }

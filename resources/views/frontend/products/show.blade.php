@@ -2,6 +2,13 @@
 
 @section('title', $product->name . ' — ' . ($siteSettings['site_short_name'] ?? 'DEBRUP AUTOMOBILE'))
 @section('meta_description', Str::limit($product->short_description, 155))
+@section('meta_tags')
+    <meta property="og:type" content="product">
+    <meta property="og:title" content="{{ $product->name }} — {{ $product->formatted_price }}">
+    <meta property="og:description" content="{{ implode(' • ', $product->card_points) }}">
+    <meta property="og:image" content="{{ $product->main_image_url }}">
+    <meta property="og:url" content="{{ route('products.show', $product->slug) }}">
+@endsection
 
 @section('content')
     @php
@@ -11,6 +18,8 @@
         }
         $waMessage = "Hello DEBRUP AUTOMOBILE SOLUTION, I am interested in:\nProduct: {$product->name}\nPrice: {$product->formatted_price}\nLink: " . route('products.show', $product->slug);
         $galleryImages = $product->images;
+        $productVideos = $product->videos;
+        $qty = (int) ($product->stock_quantity ?? 0);
     @endphp
 
     <!-- Breadcrumb Bar -->
@@ -33,23 +42,35 @@
     <section class="py-5">
         <div class="container">
             <div class="row g-5 align-items-start">
-                <!-- LEFT SIDE: Large Main Product Image + Minimum 5 Thumbnails + Zoom -->
+                <!-- LEFT SIDE: Large Main Product Image / Video + Thumbnails + Zoom -->
                 <div class="col-lg-6">
                     <div id="detailMainStage" class="detail-main-stage" title="Click to zoom in full-screen">
                         <img id="detailMainImage" src="{{ $product->main_image_url }}" alt="{{ $product->name }}">
-                        <span class="position-absolute top-0 end-0 m-3 badge bg-dark bg-opacity-75 rounded-pill px-3 py-2">
-                            <i class="fa-solid fa-magnifying-glass-plus text-warning me-1"></i> Click to Zoom ({{ $galleryImages->count() }} Photos)
+                        <video id="detailMainVideo" class="d-none w-100 h-100" controls playsinline preload="metadata" style="object-fit: cover; background: #000;"></video>
+                        <span id="detailZoomBadge" class="position-absolute top-0 end-0 m-3 badge bg-dark bg-opacity-75 rounded-pill px-3 py-2">
+                            <i class="fa-solid fa-magnifying-glass-plus text-warning me-1"></i> Click to Zoom ({{ $galleryImages->count() }} Photos{{ $productVideos->isNotEmpty() ? ', ' . $productVideos->count() . ' Video' . ($productVideos->count() > 1 ? 's' : '') : '' }})
                         </span>
                     </div>
 
-                    @if($galleryImages->isNotEmpty())
+                    @if($galleryImages->isNotEmpty() || $productVideos->isNotEmpty())
                         <div class="detail-thumb-grid">
                             @foreach($galleryImages as $idx => $img)
                                 <button type="button"
                                         class="detail-thumb-btn {{ $idx === 0 ? 'active' : '' }}"
+                                        data-media-type="image"
                                         data-full-src="{{ $img->image_url }}"
                                         data-caption="{{ $product->name }} — Photo {{ $idx + 1 }}">
                                     <img src="{{ $img->image_url }}" alt="{{ $product->name }} thumbnail {{ $idx + 1 }}" loading="lazy">
+                                </button>
+                            @endforeach
+                            @foreach($productVideos as $vIdx => $vid)
+                                <button type="button"
+                                        class="detail-thumb-btn position-relative"
+                                        data-media-type="video"
+                                        data-full-src="{{ $vid->video_url }}"
+                                        data-caption="{{ $product->name }} — Video {{ $vIdx + 1 }}">
+                                    <img src="{{ $product->main_image_url }}" alt="{{ $product->name }} video {{ $vIdx + 1 }}" loading="lazy">
+                                    <span class="detail-thumb-video-badge"><i class="fa-solid fa-play"></i></span>
                                 </button>
                             @endforeach
                         </div>
@@ -64,9 +85,15 @@
                                 <i class="{{ $product->category->icon ?: 'fa-solid fa-gears' }} me-1"></i>{{ $product->category->name }}
                             </a>
                         @endif
-                        <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2 fw-bold">
-                            <i class="fa-solid fa-circle-check me-1"></i>Available / Ready for Booking
-                        </span>
+                        @if($qty > 0)
+                            <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2 fw-bold">
+                                <i class="fa-solid fa-circle-check me-1"></i>Available ({{ $qty }} Units)
+                            </span>
+                        @else
+                            <span class="badge bg-danger-subtle text-danger rounded-pill px-3 py-2 fw-bold">
+                                <i class="fa-solid fa-circle-xmark me-1"></i>Out of Stock
+                            </span>
+                        @endif
                         @if($product->is_featured)
                             <span class="badge bg-warning text-dark rounded-pill px-3 py-2 fw-bold">
                                 <i class="fa-solid fa-star me-1"></i>Featured Part
@@ -104,7 +131,14 @@
                     </div>
 
                     <div class="mb-4">
-                        <h2 class="h6 fw-bold text-uppercase text-muted mb-2">Quick Overview</h2>
+                        <h2 class="h6 fw-bold text-uppercase text-muted mb-2">Key Highlights & Overview</h2>
+                        @if(!empty($product->card_points))
+                            <ul class="list-unstyled d-grid gap-1 mb-2 small fw-semibold text-primary">
+                                @foreach($product->card_points as $pt)
+                                    <li><i class="fa-solid fa-circle-check text-danger me-2"></i>{{ $pt }}</li>
+                                @endforeach
+                            </ul>
+                        @endif
                         <p class="text-secondary lh-lg mb-0">{{ $product->short_description }}</p>
                     </div>
 
@@ -144,88 +178,6 @@
                     </div>
                 </div>
             </div>
-
-            <!-- BELOW: Full Product Details & Specifications -->
-            <div class="row mt-5 pt-4 border-top">
-                <div class="col-lg-12">
-                    <div class="bg-white rounded-4 border shadow-sm p-4 p-lg-5 mb-5">
-                        <span class="section-kicker"><i class="fa-solid fa-file-lines"></i> Full Specifications</span>
-                        <h2 class="h4 fw-bold text-primary mb-3">Full Product Details</h2>
-                        <div class="text-secondary lh-lg" style="font-size: 0.98rem;">
-                            {!! nl2br(e($product->details)) !!}
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Full Product Photo Gallery Section -->
-            @if($galleryImages->isNotEmpty())
-                <div class="mb-5">
-                    <div class="d-flex justify-content-between align-items-end mb-4">
-                        <div>
-                            <span class="section-kicker"><i class="fa-solid fa-images"></i> Multi-Angle Inspection</span>
-                            <h2 class="h4 fw-bold text-primary mb-0">Product Image Gallery ({{ $galleryImages->count() }} Photos)</h2>
-                        </div>
-                    </div>
-                    <div class="row g-3">
-                        @foreach($galleryImages as $idx => $img)
-                            <div class="col-lg-2 col-md-4 col-6">
-                                <div class="gallery-tile"
-                                     style="height: 170px;"
-                                     data-lightbox-group="product-detail-gallery"
-                                     data-lightbox-src="{{ $img->image_url }}"
-                                     data-lightbox-caption="{{ $product->name }} — Image {{ $idx + 1 }}">
-                                    <img src="{{ $img->image_url }}" alt="{{ $product->name }} photo {{ $idx + 1 }}" loading="lazy">
-                                    <div class="gallery-zoom-icon">
-                                        <i class="fa-solid fa-magnifying-glass-plus"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
-            @endif
         </div>
     </section>
-
-    <!-- Related Products -->
-    @if($relatedProducts->isNotEmpty())
-        <section class="section-pad section-sky-band">
-            <div class="container">
-                <div class="mb-4">
-                    <span class="section-kicker"><i class="fa-solid fa-layer-group"></i> Same Category</span>
-                    <h2 class="h3 fw-bold text-primary mb-0">Related Products</h2>
-                </div>
-                <div class="row g-4">
-                    @foreach($relatedProducts as $rel)
-                        <div class="col-xl-3 col-lg-4 col-md-6">
-                            <x-product-card :product="$rel" />
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endif
-
-    <!-- More Products -->
-    @if($moreProducts->isNotEmpty())
-        <section class="section-pad">
-            <div class="container">
-                <div class="d-flex justify-content-between align-items-end mb-4">
-                    <div>
-                        <span class="section-kicker"><i class="fa-solid fa-boxes-stacked"></i> Discover More</span>
-                        <h2 class="h3 fw-bold text-primary mb-0">More Automobile Parts</h2>
-                    </div>
-                    <a href="{{ route('products.index') }}" class="btn btn-outline-primary rounded-pill fw-semibold">View All</a>
-                </div>
-                <div class="row g-4">
-                    @foreach($moreProducts as $more)
-                        <div class="col-xl-3 col-lg-4 col-md-6">
-                            <x-product-card :product="$more" />
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endif
 @endsection

@@ -3,21 +3,17 @@
 @section('title', $category->name . ' — ' . ($siteSettings['site_short_name'] ?? 'DEBRUP AUTOMOBILE'))
 
 @section('content')
-    <section class="inner-page-banner">
-        <div class="container position-relative" style="z-index:2;">
-            <nav aria-label="breadcrumb" class="mb-2">
-                <ol class="breadcrumb mb-0 small">
-                    <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-warning text-decoration-none">Home</a></li>
-                    <li class="breadcrumb-item"><a href="{{ route('categories.index') }}" class="text-warning text-decoration-none">Categories</a></li>
-                    <li class="breadcrumb-item active text-white-50" aria-current="page">{{ $category->name }}</li>
-                </ol>
-            </nav>
-            <h1 class="display-6 fw-extrabold mb-2">{{ $category->name }}</h1>
-            @if($category->description)
-                <p class="mb-0 text-white-50" style="max-width:720px;">{{ $category->description }}</p>
-            @endif
-        </div>
-    </section>
+    <x-inner-banner
+        :title="$category->name"
+        :subtitle="$category->description ?? 'Explore genuine spare parts in this category.'"
+        badge="Category Spare Parts"
+        :bgImage="$category->image ?: 'seed/hero-engine-studio.jpg'">
+        <x-slot:breadcrumb>
+            <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-warning text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('categories.index') }}" class="text-warning text-decoration-none">Categories</a></li>
+            <li class="breadcrumb-item active text-white-50" aria-current="page">{{ $category->name }}</li>
+        </x-slot:breadcrumb>
+    </x-inner-banner>
 
     <section class="section-pad section-light-band">
         <div class="container">
@@ -48,9 +44,9 @@
                 </form>
             </div>
 
-            <div class="row g-4">
+            <div class="row g-2 g-md-4">
                 @forelse($products as $product)
-                    <div class="col-lg-4 col-md-6">
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-6">
                         <x-product-card :product="$product" />
                     </div>
                 @empty

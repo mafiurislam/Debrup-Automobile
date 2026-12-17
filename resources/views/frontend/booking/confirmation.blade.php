@@ -8,7 +8,9 @@
         if (strlen($whatsappClean) === 10) {
             $whatsappClean = '91' . $whatsappClean;
         }
-        $waConfirmText = "Hello DEBRUP AUTOMOBILE SOLUTION, I have submitted a booking:\nBooking ID: {$booking->booking_code}\nProduct: {$booking->product_name}\nName: {$booking->customer_name}\nPhone: {$booking->phone}\nQty: {$booking->quantity}";
+        $imageLine = $booking->product ? ("\nImage: " . $booking->product->main_image_url) : '';
+        $priceLine = $booking->product_price ? ("\nPrice: ₹" . number_format((float) $booking->product_price, 0)) : '';
+        $waConfirmText = "Hello DEBRUP AUTOMOBILE SOLUTION, I have submitted a booking:\nBooking ID: {$booking->booking_code}\nProduct: {$booking->product_name}{$priceLine}\nName: {$booking->customer_name}\nPhone: {$booking->phone}\nQty: {$booking->quantity}{$imageLine}";
     @endphp
 
     <section class="section-pad section-sky-band">

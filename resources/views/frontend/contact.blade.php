@@ -10,18 +10,16 @@
         }
     @endphp
 
-    <section class="inner-page-banner">
-        <div class="container position-relative" style="z-index:2;">
-            <nav aria-label="breadcrumb" class="mb-2">
-                <ol class="breadcrumb mb-0 small">
-                    <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-warning text-decoration-none">Home</a></li>
-                    <li class="breadcrumb-item active text-white-50" aria-current="page">Contact Us</li>
-                </ol>
-            </nav>
-            <h1 class="display-6 fw-extrabold mb-2">Contact DEBRUP AUTOMOBILE SOLUTION</h1>
-            <p class="mb-0 text-white-50">{{ $siteSettings['domain'] ?? 'debrupautomobile.com' }} • {{ __('Retail + Wholesale') }} • {{ __('Car, Bus & Truck Spare Parts') }} — Kolkata, West Bengal</p>
-        </div>
-    </section>
+    <x-inner-banner
+        title="Contact DEBRUP AUTOMOBILE SOLUTION"
+        :subtitle="($siteSettings['domain'] ?? 'debrupautomobile.com') . ' • ' . __('Retail + Wholesale') . ' • ' . __('Car, Bus & Truck Spare Parts') . ' — Kolkata, West Bengal'"
+        badge="Phone & WhatsApp Parts Desk"
+        bgImage="seed/hero-bus-highway.jpg">
+        <x-slot:breadcrumb>
+            <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-warning text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item active text-white-50" aria-current="page">Contact Us</li>
+        </x-slot:breadcrumb>
+    </x-inner-banner>
 
     <section class="section-pad">
         <div class="container">
@@ -131,11 +129,30 @@
                                 <strong>GSTIN:</strong> {{ $siteSettings['gst_number'] ?? '19EKVPS99451Z2' }}<br>
                                 <strong>Hours:</strong> {{ $siteSettings['working_hours'] ?? 'Mon - Sat: 9:00 AM - 8:30 PM' }}
                             </p>
-                            <img src="{{ asset('storage/seed/debrup-brand-banner.jpg') }}" alt="DEBRUP AUTOMOBILE SOLUTION Card" class="img-fluid rounded-3 shadow-sm border mb-3">
+                            <img src="{{ \App\Support\MediaStorage::url('seed/debrup-brand-banner.jpg') }}" alt="DEBRUP AUTOMOBILE SOLUTION Card" class="img-fluid rounded-3 shadow-sm border mb-3">
                         </div>
                         <a href="https://wa.me/{{ $whatsappClean }}?text={{ urlencode('Hello DEBRUP AUTOMOBILE SOLUTION, I have an enquiry from your website.') }}" target="_blank" rel="noopener" class="btn btn-da-whatsapp w-100 py-2">
                             <i class="fa-brands fa-whatsapp me-2"></i>Chat Live on WhatsApp
                         </a>
+
+                        @php
+                            $contactSocials = array_filter([
+                                ['url' => \App\Models\Setting::normalizeUrl($siteSettings['facebook_url'] ?? ''), 'icon' => 'fa-brands fa-facebook-f', 'label' => 'Facebook', 'btn' => 'btn-outline-primary'],
+                                ['url' => \App\Models\Setting::normalizeUrl($siteSettings['instagram_url'] ?? ''), 'icon' => 'fa-brands fa-instagram', 'label' => 'Instagram', 'btn' => 'btn-outline-danger'],
+                                ['url' => \App\Models\Setting::normalizeUrl($siteSettings['youtube_url'] ?? ''), 'icon' => 'fa-brands fa-youtube', 'label' => 'YouTube', 'btn' => 'btn-outline-danger'],
+                                ['url' => \App\Models\Setting::normalizeUrl($siteSettings['twitter_url'] ?? ''), 'icon' => 'fa-brands fa-x-twitter', 'label' => 'X (Twitter)', 'btn' => 'btn-outline-dark'],
+                                ['url' => \App\Models\Setting::normalizeUrl($siteSettings['linkedin_url'] ?? ''), 'icon' => 'fa-brands fa-linkedin-in', 'label' => 'LinkedIn', 'btn' => 'btn-outline-primary'],
+                            ], fn ($s) => $s['url'] !== '');
+                        @endphp
+                        @if(!empty($contactSocials))
+                            <div class="d-flex flex-wrap gap-2 justify-content-center mt-3 pt-3 border-top">
+                                @foreach($contactSocials as $soc)
+                                    <a href="{{ $soc['url'] }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm {{ $soc['btn'] }} rounded-pill px-3" aria-label="{{ $soc['label'] }}">
+                                        <i class="{{ $soc['icon'] }} me-1"></i>{{ $soc['label'] }}
+                                    </a>
+                                @endforeach
+                            </div>
+                        @endif
                     </div>
                 </div>
             </div>

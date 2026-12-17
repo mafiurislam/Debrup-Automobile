@@ -2,7 +2,7 @@
 
 @section('title', 'Edit Product — ' . $product->name)
 @section('page_title', 'Edit Automobile Product')
-@section('page_subtitle', 'Update details, replace/remove photos, upload additional images, and choose the featured image')
+@section('page_subtitle', 'Update card headline, 3 description points, quantity, price, photos, and videos')
 
 @section('content')
     @if($errors->any())
@@ -27,14 +27,14 @@
                     </h2>
                     <div class="row g-3">
                         <div class="col-md-8">
-                            <label class="form-label fw-bold small">Product Name *</label>
+                            <label class="form-label fw-bold small">Product Headline / Name *</label>
                             <input type="text" name="name" value="{{ old('name', $product->name) }}" class="form-control" required>
                         </div>
                         <div class="col-md-4">
                             <label class="form-label fw-bold small">Part SKU</label>
                             <input type="text" name="sku" value="{{ old('sku', $product->sku) }}" class="form-control">
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-4">
                             <label class="form-label fw-bold small">Category *</label>
                             <select name="category_id" class="form-select" required>
                                 @foreach($categories as $cat)
@@ -42,21 +42,55 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div class="col-md-6">
-                            <label class="form-label fw-bold small">Amount / Price (₹ INR) *</label>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold small">Price (₹ INR) *</label>
                             <input type="number" step="0.01" min="0" name="price" value="{{ old('price', $product->price) }}" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold small">Available Quantity *</label>
+                            <input type="number" min="0" step="1" name="stock_quantity" value="{{ old('stock_quantity', $product->stock_quantity ?? 10) }}" class="form-control" required>
                         </div>
                         <div class="col-12">
                             <label class="form-label fw-bold small">Vehicle Compatibility</label>
                             <input type="text" name="vehicle_compatibility" value="{{ old('vehicle_compatibility', $product->vehicle_compatibility) }}" class="form-control">
                         </div>
+
+                        <!-- 3 DESCRIPTION POINTS FOR COMPACT PRODUCT CARD -->
                         <div class="col-12">
-                            <label class="form-label fw-bold small">Short Description *</label>
-                            <textarea name="short_description" rows="2" class="form-control" required>{{ old('short_description', $product->short_description) }}</textarea>
+                            <div class="p-3 rounded-4 border bg-light">
+                                <div class="fw-bold small text-primary mb-2">
+                                    <i class="fa-solid fa-list-check text-danger me-1"></i>Card Description Points (3 Points Displayed Under Card Headline)
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-12">
+                                        <div class="input-group input-group-sm">
+                                            <span class="input-group-text fw-bold bg-white">1</span>
+                                            <input type="text" name="description_point_1" value="{{ old('description_point_1', $product->description_point_1) }}" maxlength="160" class="form-control" placeholder="Point 1...">
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="input-group input-group-sm">
+                                            <span class="input-group-text fw-bold bg-white">2</span>
+                                            <input type="text" name="description_point_2" value="{{ old('description_point_2', $product->description_point_2) }}" maxlength="160" class="form-control" placeholder="Point 2...">
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="input-group input-group-sm">
+                                            <span class="input-group-text fw-bold bg-white">3</span>
+                                            <input type="text" name="description_point_3" value="{{ old('description_point_3', $product->description_point_3) }}" maxlength="160" class="form-control" placeholder="Point 3...">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-bold small">Short Summary (Optional)</label>
+                            <textarea name="short_description" rows="2" class="form-control">{{ old('short_description', $product->short_description) }}</textarea>
                         </div>
                         <div class="col-12">
                             <label class="form-label fw-bold small">Full Product Details *</label>
-                            <textarea name="details" rows="6" class="form-control" required>{{ old('details', $product->details) }}</textarea>
+                            <textarea name="details" rows="5" class="form-control" required>{{ old('details', $product->details) }}</textarea>
                         </div>
                     </div>
                 </div>
@@ -100,13 +134,50 @@
                 </div>
 
                 <!-- ADD MORE IMAGES -->
-                <div class="admin-card p-4">
+                <div class="admin-card p-4 mb-4">
                     <h2 class="h6 text-primary mb-2">
                         <i class="fa-solid fa-cloud-arrow-up text-info me-2"></i>Upload Additional Images (Optional)
                     </h2>
                     <p class="small text-muted mb-3">Select one or more new photos to append to this product's gallery.</p>
                     <input type="file" id="editNewImages" name="new_images[]" accept="image/jpeg,image/png,image/webp" multiple class="form-control mb-3">
                     <div id="editNewPreviewGrid" class="row g-2"></div>
+                </div>
+
+                <!-- PRODUCT VIDEOS MANAGEMENT -->
+                <div class="admin-card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                        <div>
+                            <h2 class="h6 text-primary mb-0">
+                                <i class="fa-solid fa-video text-danger me-2"></i>Product Videos ({{ $product->videos->count() }})
+                            </h2>
+                            <div class="small text-muted">Upload MP4, WEBM, MOV, or M4V videos (max 50 MB each) to play directly on the website card and detail page.</div>
+                        </div>
+                    </div>
+
+                    @if($product->videos->isNotEmpty())
+                        <div class="row g-3 mb-4">
+                            @foreach($product->videos as $vid)
+                                <div class="col-md-6">
+                                    <div class="border rounded-4 p-2 bg-light">
+                                        <video src="{{ $vid->video_url }}" controls preload="metadata" class="w-100 rounded-3 mb-2" style="height: 170px; object-fit: cover; background: #000;"></video>
+                                        <div class="d-flex justify-content-between align-items-center px-1">
+                                            <span class="small fw-semibold text-truncate" style="max-width: 65%;">{{ $vid->title ?: 'Product Video #' . $loop->iteration }}</span>
+                                            <div class="form-check small mb-0">
+                                                <input class="form-check-input" type="checkbox" name="delete_videos[]" value="{{ $vid->id }}" id="del_vid_{{ $vid->id }}">
+                                                <label class="form-check-label text-danger fw-semibold" for="del_vid_{{ $vid->id }}">
+                                                    <i class="fa-solid fa-trash me-1"></i>Remove
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
+
+                    <label class="form-label fw-bold small">Upload New Videos (MP4 / WEBM / MOV)</label>
+                    <input type="file" id="editNewVideos" name="new_videos[]" accept="video/mp4,video/webm,video/quicktime,video/x-m4v,video/ogg" multiple class="form-control mb-3">
+                    <div id="editNewVideoPreviewGrid" class="row g-2"></div>
                 </div>
             </div>
 
@@ -156,6 +227,17 @@ document.getElementById('editNewImages')?.addEventListener('change', function (e
         const col = document.createElement('div');
         col.className = 'col-4 col-md-3';
         col.innerHTML = `<img src="${URL.createObjectURL(file)}" class="img-fluid rounded-3 border" style="height:90px;width:100%;object-fit:cover;">`;
+        grid.appendChild(col);
+    });
+});
+
+document.getElementById('editNewVideos')?.addEventListener('change', function (e) {
+    const grid = document.getElementById('editNewVideoPreviewGrid');
+    grid.innerHTML = '';
+    Array.from(e.target.files).forEach(file => {
+        const col = document.createElement('div');
+        col.className = 'col-md-6';
+        col.innerHTML = `<video src="${URL.createObjectURL(file)}" controls preload="metadata" class="w-100 rounded-3 border" style="height:140px;object-fit:cover;background:#000;"></video>`;
         grid.appendChild(col);
     });
 });

@@ -3,18 +3,16 @@
 @section('title', 'Gallery — ' . ($siteSettings['site_name'] ?? 'DEBRUP AUTOMOBILE SOLUTION'))
 
 @section('content')
-    <section class="inner-page-banner">
-        <div class="container position-relative" style="z-index:2;">
-            <nav aria-label="breadcrumb" class="mb-2">
-                <ol class="breadcrumb mb-0 small">
-                    <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-warning text-decoration-none">Home</a></li>
-                    <li class="breadcrumb-item active text-white-50" aria-current="page">Gallery</li>
-                </ol>
-            </nav>
-            <h1 class="display-6 fw-extrabold mb-2">Automobile & Parts Photo Gallery</h1>
-            <p class="mb-0 text-white-50">Click any photograph to open the full-screen high-resolution lightbox viewer.</p>
-        </div>
-    </section>
+    <x-inner-banner
+        title="Automobile & Parts Photo Gallery"
+        subtitle="Click any photograph to open the full-screen high-resolution lightbox viewer."
+        badge="Workshop & Spare Parts Showcase"
+        bgImage="seed/part-workshop-1.jpg">
+        <x-slot:breadcrumb>
+            <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-warning text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item active text-white-50" aria-current="page">Gallery</li>
+        </x-slot:breadcrumb>
+    </x-inner-banner>
 
     <section class="section-pad">
         <div class="container">

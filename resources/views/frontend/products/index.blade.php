@@ -3,20 +3,16 @@
 @section('title', 'All Automobile Products — ' . ($siteSettings['site_name'] ?? 'DEBRUP AUTOMOBILE SOLUTION'))
 
 @section('content')
-    <section class="inner-page-banner">
-        <div class="container position-relative" style="z-index:2;">
-            <nav aria-label="breadcrumb" class="mb-2">
-                <ol class="breadcrumb mb-0 small">
-                    <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-warning text-decoration-none">Home</a></li>
-                    <li class="breadcrumb-item active text-white-50" aria-current="page">Products</li>
-                </ol>
-            </nav>
-            <h1 class="display-6 fw-extrabold mb-2">
-                {{ $activeCategory ? $activeCategory->name : 'All Automobile Spare Parts & Products' }}
-            </h1>
-            <p class="mb-0 text-white-50">Browse genuine Volvo & multi-brand automobile spare parts dynamically loaded from our inventory.</p>
-        </div>
-    </section>
+    <x-inner-banner
+        :title="$activeCategory ? $activeCategory->name : 'All Automobile Spare Parts & Products'"
+        subtitle="Browse genuine Volvo & multi-brand automobile spare parts dynamically loaded from our inventory."
+        badge="Retail & Wholesale Spare Parts"
+        bgImage="seed/hero-engine-studio.jpg">
+        <x-slot:breadcrumb>
+            <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-warning text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item active text-white-50" aria-current="page">Products</li>
+        </x-slot:breadcrumb>
+    </x-inner-banner>
 
     <section class="section-pad section-light-band">
         <div class="container">
@@ -85,9 +81,9 @@
                 </a>
             </div>
 
-            <div class="row g-4">
+            <div class="row g-2 g-md-4">
                 @forelse($products as $product)
-                    <div class="col-lg-4 col-md-6">
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-6">
                         <x-product-card :product="$product" />
                     </div>
                 @empty

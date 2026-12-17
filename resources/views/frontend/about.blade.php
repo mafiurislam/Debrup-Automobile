@@ -3,24 +3,22 @@
 @section('title', 'About Us — ' . ($siteSettings['site_name'] ?? 'DEBRUP AUTOMOBILE SOLUTION'))
 
 @section('content')
-    <section class="inner-page-banner">
-        <div class="container position-relative" style="z-index:2;">
-            <nav aria-label="breadcrumb" class="mb-2">
-                <ol class="breadcrumb mb-0 small">
-                    <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-warning text-decoration-none">Home</a></li>
-                    <li class="breadcrumb-item active text-white-50" aria-current="page">About Us</li>
-                </ol>
-            </nav>
-            <h1 class="display-6 fw-extrabold mb-2">About {{ $siteSettings['site_short_name'] ?? 'DEBRUP AUTOMOBILE' }}</h1>
-            <p class="mb-0 text-white-50">{{ $siteSettings['site_tagline'] ?? 'Your Complete Auto Care & Parts Destination.' }}</p>
-        </div>
-    </section>
+    <x-inner-banner
+        :title="'About ' . ($siteSettings['site_short_name'] ?? 'DEBRUP AUTOMOBILE')"
+        :subtitle="$siteSettings['site_tagline'] ?? 'Your Complete Auto Care & Parts Destination.'"
+        badge="Car, Bus & Truck Spare Parts"
+        bgImage="seed/debrup-brand-banner.jpg">
+        <x-slot:breadcrumb>
+            <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-warning text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item active text-white-50" aria-current="page">About Us</li>
+        </x-slot:breadcrumb>
+    </x-inner-banner>
 
     <section class="section-pad">
         <div class="container">
             <div class="row g-5 align-items-center">
                 <div class="col-lg-6">
-                    <img src="{{ asset('storage/' . ltrim($siteSettings['about_image'] ?? 'seed/debrup-brand-banner.jpg', '/')) }}"
+                    <img src="{{ \App\Support\MediaStorage::url($siteSettings['about_image'] ?? null, 'seed/debrup-brand-banner.jpg') }}"
                          alt="DEBRUP AUTOMOBILE SOLUTION"
                          class="img-fluid rounded-4 shadow-lg border border-3 border-white w-100">
                 </div>

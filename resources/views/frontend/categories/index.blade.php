@@ -3,25 +3,23 @@
 @section('title', 'Product Categories — ' . ($siteSettings['site_name'] ?? 'DEBRUP AUTOMOBILE SOLUTION'))
 
 @section('content')
-    <section class="inner-page-banner">
-        <div class="container position-relative" style="z-index:2;">
-            <nav aria-label="breadcrumb" class="mb-2">
-                <ol class="breadcrumb mb-0 small">
-                    <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-warning text-decoration-none">Home</a></li>
-                    <li class="breadcrumb-item active text-white-50" aria-current="page">Categories</li>
-                </ol>
-            </nav>
-            <h1 class="display-6 fw-extrabold mb-2">Automobile Product Categories</h1>
-            <p class="mb-0 text-white-50">Explore our specialized spare parts categories for Volvo fleets and all vehicle makes.</p>
-        </div>
-    </section>
+    <x-inner-banner
+        title="Automobile Product Categories"
+        subtitle="Explore our specialized spare parts categories for Volvo fleets and all vehicle makes."
+        badge="Spare Parts Directory"
+        bgImage="seed/hero-truck-fleet.jpg">
+        <x-slot:breadcrumb>
+            <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-warning text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item active text-white-50" aria-current="page">Categories</li>
+        </x-slot:breadcrumb>
+    </x-inner-banner>
 
     <section class="section-pad section-sky-band">
         <div class="container">
-            <div class="row g-4">
+            <div class="row g-2 g-md-4">
                 @forelse($categories as $category)
-                    <div class="col-lg-4 col-md-6">
-                        <a href="{{ route('categories.show', $category->slug) }}" class="category-portal-card" style="min-height: 295px;">
+                    <div class="col-lg-4 col-md-6 col-6">
+                        <a href="{{ route('categories.show', $category->slug) }}" class="category-portal-card">
                             <img src="{{ $category->image_url }}" alt="{{ $category->name }}" loading="lazy">
                             <div class="category-portal-overlay"></div>
                             <span class="category-count-pill">

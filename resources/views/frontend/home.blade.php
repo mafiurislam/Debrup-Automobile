@@ -13,18 +13,18 @@
         $domainDisplay = $siteSettings['domain'] ?? 'debrupautomobile.com';
 
         $popularMakers = [
-            ['name' => 'Volvo', 'type' => 'Bus & Truck', 'icon' => 'fa-solid fa-bus'],
-            ['name' => 'Tata', 'type' => 'Car, Bus & Truck', 'icon' => 'fa-solid fa-truck'],
-            ['name' => 'Ashok Leyland', 'type' => 'Bus & Truck', 'icon' => 'fa-solid fa-truck-front'],
-            ['name' => 'Mahindra', 'type' => 'Car & Commercial', 'icon' => 'fa-solid fa-car-side'],
-            ['name' => 'Maruti Suzuki', 'type' => 'Car & SUV', 'icon' => 'fa-solid fa-car'],
-            ['name' => 'Hyundai', 'type' => 'Car & SUV', 'icon' => 'fa-solid fa-car'],
-            ['name' => 'Toyota', 'type' => 'Car & MPV', 'icon' => 'fa-solid fa-car-rear'],
-            ['name' => 'BharatBenz', 'type' => 'Heavy Truck', 'icon' => 'fa-solid fa-truck-moving'],
-            ['name' => 'Eicher', 'type' => 'Bus & Truck', 'icon' => 'fa-solid fa-van-shuttle'],
-            ['name' => 'Honda', 'type' => 'Sedan & SUV', 'icon' => 'fa-solid fa-car'],
-            ['name' => 'Kia', 'type' => 'Car & SUV', 'icon' => 'fa-solid fa-car-side'],
-            ['name' => 'Volkswagen', 'type' => 'Car & Fleet', 'icon' => 'fa-solid fa-car'],
+            ['name' => 'Volvo', 'type' => 'Bus & Truck', 'logo' => 'assets/images/makers/volvo.svg'],
+            ['name' => 'Tata', 'type' => 'Car, Bus & Truck', 'logo' => 'assets/images/makers/tata.svg'],
+            ['name' => 'Ashok Leyland', 'type' => 'Bus & Truck', 'logo' => 'assets/images/makers/ashok-leyland.svg'],
+            ['name' => 'Mahindra', 'type' => 'Car & Commercial', 'logo' => 'assets/images/makers/mahindra.svg'],
+            ['name' => 'Maruti Suzuki', 'type' => 'Car & SUV', 'logo' => 'assets/images/makers/maruti-suzuki.svg'],
+            ['name' => 'Hyundai', 'type' => 'Car & SUV', 'logo' => 'assets/images/makers/hyundai.svg'],
+            ['name' => 'Toyota', 'type' => 'Car & MPV', 'logo' => 'assets/images/makers/toyota.svg'],
+            ['name' => 'BharatBenz', 'type' => 'Heavy Truck', 'logo' => 'assets/images/makers/bharatbenz.svg'],
+            ['name' => 'Eicher', 'type' => 'Bus & Truck', 'logo' => 'assets/images/makers/eicher.svg'],
+            ['name' => 'Honda', 'type' => 'Sedan & SUV', 'logo' => 'assets/images/makers/honda.svg'],
+            ['name' => 'Kia', 'type' => 'Car & SUV', 'logo' => 'assets/images/makers/kia.svg'],
+            ['name' => 'Volkswagen', 'type' => 'Car & Fleet', 'logo' => 'assets/images/makers/volkswagen.svg'],
         ];
 
         $trustedBrands = [
@@ -50,7 +50,7 @@
         @if($banners->isNotEmpty())
             <div id="heroBannerCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5500">
                 @if($banners->count() > 1)
-                    <div class="carousel-indicators" style="bottom: 68px;">
+                    <div class="carousel-indicators" style="bottom: 20px;">
                         @foreach($banners as $idx => $banner)
                             <button type="button" data-bs-target="#heroBannerCarousel" data-bs-slide-to="{{ $idx }}" class="{{ $idx === 0 ? 'active' : '' }}" aria-label="Slide {{ $idx + 1 }}"></button>
                         @endforeach
@@ -63,17 +63,17 @@
                             <div class="hero-slide-item" style="background-image: url('{{ $banner->image_url }}');">
                                 <div class="hero-slide-overlay"></div>
                                 <div class="container hero-slide-content">
-                                    <div class="row">
-                                        <div class="col-lg-9">
+                                    <div class="row align-items-center g-4">
+                                        <div class="col-lg-7 text-center">
                                             <div class="hero-badge">
                                                 <i class="fa-solid fa-shield-halved"></i>
                                                 {{ $banner->badge_text ?: 'RETAIL & WHOLESALE • CAR, BUS & TRUCK SPARE PARTS' }}
                                             </div>
                                             <h1 class="hero-title">{{ $banner->title }}</h1>
                                             @if($banner->subtitle)
-                                                <p class="hero-subtitle">{{ $banner->subtitle }}</p>
+                                                <p class="hero-subtitle mx-auto">{{ $banner->subtitle }}</p>
                                             @endif
-                                            <div class="d-flex flex-wrap align-items-center gap-3">
+                                            <div class="d-flex flex-wrap align-items-center justify-content-center gap-2 gap-md-3">
                                                 <a href="{{ $banner->primary_button_url ?: route('products.index') }}" class="btn btn-da-accent btn-lg px-4">
                                                     <i class="fa-solid fa-compass me-2"></i>{{ $banner->primary_button_text ?: __('Explore All Products') }}
                                                 </a>
@@ -85,6 +85,29 @@
                                                 </a>
                                             </div>
                                         </div>
+
+                                        @if(($bannerParts ?? collect())->isNotEmpty())
+                                            <div class="col-lg-5 d-flex justify-content-center">
+                                                <div class="hero-single-part-fader" data-hero-parts-slider>
+                                                    @foreach($bannerParts->take(8) as $pIdx => $part)
+                                                        <a href="{{ route('products.show', $part->slug) }}"
+                                                           class="hero-part-fade-slide {{ $pIdx === 0 ? 'active' : '' }}"
+                                                           aria-label="{{ $part->name }}">
+                                                            <img src="{{ $part->main_image_url }}" alt="{{ $part->name }}" loading="lazy">
+                                                        </a>
+                                                    @endforeach
+
+                                                    @if($bannerParts->take(8)->count() > 1)
+                                                        <button type="button" class="hero-parts-nav-btn prev" data-hero-parts-prev aria-label="Previous Image">
+                                                            <i class="fa-solid fa-chevron-left"></i>
+                                                        </button>
+                                                        <button type="button" class="hero-parts-nav-btn next" data-hero-parts-next aria-label="Next Image">
+                                                            <i class="fa-solid fa-chevron-right"></i>
+                                                        </button>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
@@ -104,146 +127,6 @@
                 @endif
             </div>
         @endif
-
-        <!-- Floating Boodmo-Style Multi-Tab Search Widget -->
-        <div class="container hero-search-dock">
-            <div class="hero-search-card">
-                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                    <ul class="nav search-mode-tabs gap-2" id="portalSearchTabs" role="tablist">
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link active" id="tab-part-btn" data-bs-toggle="pill" data-bs-target="#tab-part-pane" type="button" role="tab">
-                                <i class="fa-solid fa-magnifying-glass me-1"></i>{{ __('Search by Part / OEM') }}
-                            </button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="tab-vehicle-btn" data-bs-toggle="pill" data-bs-target="#tab-vehicle-pane" type="button" role="tab">
-                                <i class="fa-solid fa-car-side me-1"></i>{{ __('Search by Vehicle') }}
-                            </button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="tab-order-btn" data-bs-toggle="pill" data-bs-target="#tab-order-pane" type="button" role="tab">
-                                <i class="fa-brands fa-whatsapp me-1 text-success"></i>{{ __('Quick Phone / WhatsApp Order') }}
-                            </button>
-                        </li>
-                    </ul>
-                    <div class="d-none d-lg-flex align-items-center gap-2 small fw-bold text-primary">
-                        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">
-                            <i class="fa-solid fa-store me-1"></i>{{ __('Retail + Wholesale') }}
-                        </span>
-                        <span class="badge bg-dark text-white rounded-pill px-3 py-2">
-                            <i class="fa-solid fa-truck-fast me-1 text-danger"></i>{{ __('Car, Bus & Truck Spare Parts') }}
-                        </span>
-                    </div>
-                </div>
-
-                <div class="tab-content">
-                    <!-- Tab 1: Search by Part / Category -->
-                    <div class="tab-pane fade show active" id="tab-part-pane" role="tabpanel">
-                        <form action="{{ route('products.index') }}" method="GET" class="row g-3 align-items-end">
-                            <div class="col-lg-4 col-md-6">
-                                <label class="form-label small fw-bold text-uppercase text-primary mb-1">
-                                    <i class="fa-solid fa-gears me-1 text-danger"></i>{{ __('Search Automobile Part / Model') }}
-                                </label>
-                                <input type="text" name="search" class="form-control form-control-lg rounded-3" placeholder="e.g. Volvo Water Pump, Brake Pad, Turbo...">
-                            </div>
-                            <div class="col-lg-3 col-md-6">
-                                <label class="form-label small fw-bold text-uppercase text-primary mb-1">
-                                    <i class="fa-solid fa-truck me-1 text-danger"></i>{{ __('Vehicle Type') }}
-                                </label>
-                                <select name="vehicle_type" class="form-select form-select-lg rounded-3">
-                                    <option value="">{{ __('All Vehicles (Car, Bus & Truck)') }}</option>
-                                    <option value="car">{{ __('Car Spare Parts') }}</option>
-                                    <option value="bus">{{ __('Bus & Coach Spare Parts') }}</option>
-                                    <option value="truck">{{ __('Truck & Heavy Commercial') }}</option>
-                                </select>
-                            </div>
-                            <div class="col-lg-3 col-md-6">
-                                <label class="form-label small fw-bold text-uppercase text-primary mb-1">
-                                    <i class="fa-solid fa-layer-group me-1 text-danger"></i>{{ __('Select Part Category') }}
-                                </label>
-                                <select name="category" class="form-select form-select-lg rounded-3">
-                                    <option value="">{{ __('All Automobile Categories') }}</option>
-                                    @foreach($categories as $cat)
-                                        <option value="{{ $cat->slug }}">{{ $cat->name }} ({{ $cat->active_products_count }})</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="col-lg-2 col-md-6">
-                                <button type="submit" class="btn btn-da-accent btn-lg w-100 rounded-3">
-                                    <i class="fa-solid fa-search me-1"></i>{{ __('Find Spare Parts') }}
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-
-                    <!-- Tab 2: Search by Vehicle Maker -->
-                    <div class="tab-pane fade" id="tab-vehicle-pane" role="tabpanel">
-                        <form action="{{ route('products.index') }}" method="GET" class="row g-3 align-items-end">
-                            <div class="col-lg-3 col-md-6">
-                                <label class="form-label small fw-bold text-uppercase text-primary mb-1">
-                                    <i class="fa-solid fa-car-bus me-1 text-danger"></i>{{ __('Vehicle Type') }}
-                                </label>
-                                <select name="vehicle_type" class="form-select form-select-lg rounded-3">
-                                    <option value="">{{ __('All Vehicles (Car, Bus & Truck)') }}</option>
-                                    <option value="car">{{ __('Car Spare Parts') }}</option>
-                                    <option value="bus">{{ __('Bus & Coach Spare Parts') }}</option>
-                                    <option value="truck">{{ __('Truck & Heavy Commercial') }}</option>
-                                </select>
-                            </div>
-                            <div class="col-lg-3 col-md-6">
-                                <label class="form-label small fw-bold text-uppercase text-primary mb-1">
-                                    <i class="fa-solid fa-industry me-1 text-danger"></i>{{ __('Select Vehicle Maker') }}
-                                </label>
-                                <select name="maker" class="form-select form-select-lg rounded-3">
-                                    <option value="">{{ __('All Vehicle Makers') }}</option>
-                                    @foreach($popularMakers as $mk)
-                                        <option value="{{ $mk['name'] }}">{{ $mk['name'] }} ({{ $mk['type'] }})</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="col-lg-4 col-md-6">
-                                <label class="form-label small fw-bold text-uppercase text-primary mb-1">
-                                    <i class="fa-solid fa-wrench me-1 text-danger"></i>Model / Part Name
-                                </label>
-                                <input type="text" name="search" class="form-control form-control-lg rounded-3" placeholder="e.g. B9R, Swift, Innova, Brake, Alternator...">
-                            </div>
-                            <div class="col-lg-2 col-md-6">
-                                <button type="submit" class="btn btn-da-royal btn-lg w-100 rounded-3">
-                                    <i class="fa-solid fa-magnifying-glass me-1"></i>Search
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-
-                    <!-- Tab 3: Quick Phone & WhatsApp Order -->
-                    <div class="tab-pane fade" id="tab-order-pane" role="tabpanel">
-                        <div class="row g-3 align-items-end">
-                            <div class="col-lg-5 col-md-6">
-                                <label class="form-label small fw-bold text-uppercase text-primary mb-1">
-                                    <i class="fa-solid fa-clipboard-list me-1 text-danger"></i>Vehicle Model / Part Name / Qty (Retail or Wholesale)
-                                </label>
-                                <input type="text" id="quickWaPartInput" class="form-control form-control-lg rounded-3" placeholder="e.g. Volvo B9R Coolant Pump x2 / Tata Car Brake Pad">
-                            </div>
-                            <div class="col-lg-3 col-md-6">
-                                <button type="button" id="quickWaOrderBtn" data-wa-number="{{ $whatsappClean }}" class="btn btn-da-whatsapp btn-lg w-100 rounded-3">
-                                    <i class="fa-brands fa-whatsapp me-2"></i>WhatsApp: {{ $phoneDisplay }}
-                                </button>
-                            </div>
-                            <div class="col-lg-2 col-md-6">
-                                <a href="tel:{{ $callDisplay }}" class="btn btn-da-royal btn-lg w-100 rounded-3">
-                                    <i class="fa-solid fa-phone me-1"></i>{{ $callDisplay }}
-                                </a>
-                            </div>
-                            <div class="col-lg-2 col-md-6">
-                                <a href="{{ route('booking.create') }}" class="btn btn-da-accent btn-lg w-100 rounded-3">
-                                    <i class="fa-solid fa-calendar-check me-1"></i>Form
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
     </section>
 
     {{-- ================================================================
@@ -273,9 +156,9 @@
                 </div>
             </div>
 
-            <div class="row g-4">
+            <div class="row g-2 g-md-4">
                 @foreach($categories as $category)
-                    <div class="col-lg-4 col-md-6">
+                    <div class="col-lg-4 col-md-6 col-6">
                         <a href="{{ route('categories.show', $category->slug) }}" class="category-portal-card">
                             <img src="{{ $category->image_url }}" alt="{{ $category->name }}" loading="lazy">
                             <div class="category-portal-overlay"></div>
@@ -300,70 +183,6 @@
     </section>
 
     {{-- ================================================================
-         SECTION C: CURRENT OFFERS & RETAIL / WHOLESALE DEALS (Boodmo Reference)
-         ================================================================ --}}
-    <section class="section-pad section-sky-band">
-        <div class="container">
-            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
-                <div>
-                    <span class="section-kicker"><i class="fa-solid fa-tags"></i> {{ __('Retail + Wholesale') }}</span>
-                    <h2 class="section-title mb-0">{{ __('Current Offers & Retail / Wholesale Deals') }}</h2>
-                    <div class="section-accent-bar"></div>
-                </div>
-                <a href="https://wa.me/{{ $whatsappClean }}?text={{ urlencode('Hello DEBRUP AUTOMOBILE SOLUTION, please share Retail/Wholesale price quote.') }}" target="_blank" rel="noopener" class="btn btn-da-whatsapp px-4">
-                    <i class="fa-brands fa-whatsapp me-2"></i>Get Wholesale Quote ({{ $phoneDisplay }})
-                </a>
-            </div>
-
-            <div class="row g-4">
-                <div class="col-lg-3 col-md-6">
-                    <div class="offer-portal-card offer-dark">
-                        <span class="badge bg-danger rounded-pill px-3 py-2 mb-3">WHOLESALE DESK</span>
-                        <h3 class="h5 fw-extrabold text-white mb-2">Bulk Garage & Fleet Discounts</h3>
-                        <p class="small text-white-50 lh-lg mb-4">Special wholesale pricing with GST invoice ({{ $siteSettings['gst_number'] ?? '19EKVPS99451Z2' }}) for mechanics, workshops, and spare shops across West Bengal.</p>
-                        <a href="tel:{{ $callDisplay }}" class="btn btn-da-accent btn-sm w-100">
-                            <i class="fa-solid fa-phone me-1"></i>Call Wholesale: {{ $callDisplay }}
-                        </a>
-                    </div>
-                </div>
-
-                <div class="col-lg-3 col-md-6">
-                    <div class="offer-portal-card">
-                        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-3">RETAIL COUNTER</span>
-                        <h3 class="h5 fw-bold text-primary mb-2">Single-Piece Car & SUV Spares</h3>
-                        <p class="small text-muted lh-lg mb-4">Direct Kolkata counter pickup and quick dispatch for passenger cars, SUVs, brake pads, filters, alternators & AC compressors.</p>
-                        <a href="{{ route('products.index', ['vehicle_type' => 'car']) }}" class="btn btn-outline-primary btn-sm rounded-pill w-100 fw-semibold">
-                            <i class="fa-solid fa-car me-1"></i>Browse Car Spares
-                        </a>
-                    </div>
-                </div>
-
-                <div class="col-lg-3 col-md-6">
-                    <div class="offer-portal-card">
-                        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-3">BUS & TRUCK</span>
-                        <h3 class="h5 fw-bold text-primary mb-2">Volvo & Heavy Fleet Express</h3>
-                        <p class="small text-muted lh-lg mb-4">Genuine Volvo B7R/B9R/B11R/FM/FH bus & truck water pumps, turbos, air bellows & clutch kits ready for dispatch.</p>
-                        <a href="{{ route('products.index', ['maker' => 'Volvo']) }}" class="btn btn-outline-primary btn-sm rounded-pill w-100 fw-semibold">
-                            <i class="fa-solid fa-bus me-1"></i>Volvo Bus & Truck Parts
-                        </a>
-                    </div>
-                </div>
-
-                <div class="col-lg-3 col-md-6">
-                    <div class="offer-portal-card">
-                        <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2 mb-3">INSTANT ORDER</span>
-                        <h3 class="h5 fw-bold text-primary mb-2">Order via Phone & WhatsApp</h3>
-                        <p class="small text-muted lh-lg mb-4">Share your part photo or vehicle model on WhatsApp ({{ $phoneDisplay }}) or call {{ $callDisplay }} for immediate availability check.</p>
-                        <a href="https://wa.me/{{ $whatsappClean }}" target="_blank" rel="noopener" class="btn btn-da-whatsapp btn-sm w-100">
-                            <i class="fa-brands fa-whatsapp me-1"></i>WhatsApp {{ $phoneDisplay }}
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- ================================================================
          SECTION D: SEARCH BY VEHICLE TYPE & POPULAR MAKERS (Car, Bus & Truck)
          ================================================================ --}}
     <section class="section-pad">
@@ -378,8 +197,8 @@
             <!-- Vehicle Segments Row -->
             <div class="row g-3 mb-4">
                 <div class="col-md-4">
-                    <a href="{{ route('products.index', ['vehicle_type' => 'car']) }}" class="offer-portal-card d-flex align-items-center gap-3 text-decoration-none">
-                        <div class="maker-badge-icon mb-0 flex-shrink-0"><i class="fa-solid fa-car"></i></div>
+                    <a href="{{ route('products.index', ['vehicle_type' => 'car']) }}" class="offer-portal-card d-flex align-items-center gap-3 text-decoration-none p-3">
+                        <img src="{{ \App\Support\MediaStorage::url('seed/part-body-1.jpg') }}" alt="{{ __('Car Spare Parts') }}" class="vehicle-segment-thumb flex-shrink-0" loading="lazy">
                         <div>
                             <div class="fw-extrabold text-primary">{{ __('Car Spare Parts') }}</div>
                             <div class="small text-muted">Hatchback, Sedan, SUV & MPV Spares</div>
@@ -387,8 +206,8 @@
                     </a>
                 </div>
                 <div class="col-md-4">
-                    <a href="{{ route('products.index', ['vehicle_type' => 'bus']) }}" class="offer-portal-card d-flex align-items-center gap-3 text-decoration-none">
-                        <div class="maker-badge-icon mb-0 flex-shrink-0"><i class="fa-solid fa-bus"></i></div>
+                    <a href="{{ route('products.index', ['vehicle_type' => 'bus']) }}" class="offer-portal-card d-flex align-items-center gap-3 text-decoration-none p-3">
+                        <img src="{{ \App\Support\MediaStorage::url('seed/hero-bus-highway.jpg') }}" alt="{{ __('Bus & Coach Spare Parts') }}" class="vehicle-segment-thumb flex-shrink-0" loading="lazy">
                         <div>
                             <div class="fw-extrabold text-primary">{{ __('Bus & Coach Spare Parts') }}</div>
                             <div class="small text-muted">Volvo B7R / B9R / B11R, Luxury & City Bus</div>
@@ -396,8 +215,8 @@
                     </a>
                 </div>
                 <div class="col-md-4">
-                    <a href="{{ route('products.index', ['vehicle_type' => 'truck']) }}" class="offer-portal-card d-flex align-items-center gap-3 text-decoration-none">
-                        <div class="maker-badge-icon mb-0 flex-shrink-0"><i class="fa-solid fa-truck-moving"></i></div>
+                    <a href="{{ route('products.index', ['vehicle_type' => 'truck']) }}" class="offer-portal-card d-flex align-items-center gap-3 text-decoration-none p-3">
+                        <img src="{{ \App\Support\MediaStorage::url('seed/hero-truck-fleet.jpg') }}" alt="{{ __('Truck & Heavy Commercial') }}" class="vehicle-segment-thumb flex-shrink-0" loading="lazy">
                         <div>
                             <div class="fw-extrabold text-primary">{{ __('Truck & Heavy Commercial') }}</div>
                             <div class="small text-muted">Heavy Haulers, Tippers & Fleet Trucks</div>
@@ -406,14 +225,12 @@
                 </div>
             </div>
 
-            <!-- Popular Makers Grid (Boodmo Reference) -->
-            <div class="row g-3">
+            <!-- Popular Makers Grid -->
+            <div class="row g-2 g-md-3">
                 @foreach($popularMakers as $maker)
                     <div class="col-lg-2 col-md-3 col-sm-4 col-6">
                         <a href="{{ route('products.index', ['maker' => $maker['name']]) }}" class="maker-card">
-                            <div class="maker-badge-icon">
-                                <i class="{{ $maker['icon'] }}"></i>
-                            </div>
+                            <img src="{{ asset($maker['logo']) }}" alt="{{ $maker['name'] }} Logo" class="maker-logo-img mb-2" loading="lazy">
                             <div class="fw-bold small">{{ $maker['name'] }}</div>
                             <div class="text-muted" style="font-size: 0.72rem;">{{ $maker['type'] }}</div>
                         </a>
@@ -439,9 +256,9 @@
                 </a>
             </div>
 
-            <div class="row g-4">
+            <div class="row g-2 g-md-4">
                 @forelse($featuredProducts as $product)
-                    <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-6">
                         <x-product-card :product="$product" />
                     </div>
                 @empty
@@ -471,193 +288,10 @@
                 </a>
             </div>
 
-            <div class="row g-4">
+            <div class="row g-2 g-md-4">
                 @foreach($latestProducts->take(4) as $product)
-                    <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-6">
                         <x-product-card :product="$product" />
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    {{-- ================================================================
-         SECTION G: POPULAR PRODUCTS (Black + Red Showcase Band)
-         ================================================================ --}}
-    <section class="section-pad section-navy-band">
-        <div class="container">
-            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
-                <div>
-                    <span class="section-kicker"><i class="fa-solid fa-fire"></i> {{ __('Most Demanded') }}</span>
-                    <h2 class="section-title mb-0">{{ __('Popular Spare Parts & Assemblies') }}</h2>
-                    <div class="section-accent-bar"></div>
-                </div>
-                <a href="{{ route('products.index', ['sort' => 'popular']) }}" class="btn btn-da-accent">
-                    {{ __('Browse Popular Parts') }} <i class="fa-solid fa-arrow-right ms-1"></i>
-                </a>
-            </div>
-
-            <div class="row g-4">
-                @foreach($popularProducts->take(4) as $product)
-                    <div class="col-xl-3 col-lg-4 col-md-6">
-                        <x-product-card :product="$product" />
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    {{-- ================================================================
-         SECTION H: BRANDS WE TRUST & OEM VS AFTERMARKET (Boodmo Reference)
-         ================================================================ --}}
-    <section class="section-pad section-light-band">
-        <div class="container">
-            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-                <div>
-                    <span class="section-kicker"><i class="fa-solid fa-award"></i> {{ __('Brands We Trust') }}</span>
-                    <h2 class="section-title mb-0">{{ __('OEM & Quality Aftermarket Parts') }}</h2>
-                    <div class="section-accent-bar"></div>
-                </div>
-                <a href="{{ route('booking.create') }}" class="btn btn-da-accent">
-                    <i class="fa-solid fa-clipboard-check me-1"></i>Request Specific Brand Part
-                </a>
-            </div>
-
-            <div class="row g-3 mb-4">
-                @foreach($trustedBrands as $brand)
-                    <div class="col-xl-2 col-lg-3 col-md-4 col-6">
-                        <a href="{{ route('products.index', ['search' => $brand['name']]) }}" class="brand-trust-tile">
-                            <span class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center flex-shrink-0" style="width:36px;height:36px;">
-                                <i class="fa-solid fa-check-double small"></i>
-                            </span>
-                            <div class="lh-sm">
-                                <div>{{ $brand['name'] }}</div>
-                                <div class="text-muted fw-normal" style="font-size:0.72rem;">{{ $brand['tag'] }}</div>
-                            </div>
-                        </a>
-                    </div>
-                @endforeach
-            </div>
-
-            <div class="row g-4">
-                <div class="col-md-6">
-                    <div class="offer-portal-card">
-                        <h3 class="h5 fw-bold text-primary mb-2"><i class="fa-solid fa-shield-halved text-danger me-2"></i>100% Genuine OEM Spare Parts</h3>
-                        <p class="small text-muted mb-0 lh-lg">Factory-spec replacement parts for Volvo buses, commercial trucks, and multi-brand cars with verified part numbers and GST billing.</p>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="offer-portal-card">
-                        <h3 class="h5 fw-bold text-primary mb-2"><i class="fa-solid fa-boxes-packing text-danger me-2"></i>Trusted Quality Aftermarket (Retail + Wholesale)</h3>
-                        <p class="small text-muted mb-0 lh-lg">Budget-friendly, high-durability aftermarket parts from leading Tier-1 manufacturers—available in single retail units and bulk wholesale cartons.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- ================================================================
-         SECTION I: WELCOME TO DEBRUP AUTOMOBILE SOLUTION
-         ================================================================ --}}
-    <section class="section-pad">
-        <div class="container">
-            <div class="row g-5 align-items-center">
-                <div class="col-lg-6">
-                    <div class="position-relative">
-                        <img src="{{ asset('storage/' . ltrim($siteSettings['about_image'] ?? 'seed/debrup-brand-banner.jpg', '/')) }}"
-                             alt="{{ $siteSettings['site_name'] ?? 'DEBRUP AUTOMOBILE SOLUTION' }}"
-                             class="img-fluid rounded-4 shadow-lg border border-3 border-white w-100"
-                             style="object-fit: cover; min-height: 320px;">
-                        <div class="position-absolute bottom-0 start-0 m-3 bg-white rounded-4 shadow p-3 d-none d-sm-flex align-items-center gap-3">
-                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:48px;height:48px;">
-                                <i class="fa-solid fa-award fs-5"></i>
-                            </div>
-                            <div>
-                                <div class="fw-extrabold text-primary fs-5 lh-1">{{ $siteSettings['about_years'] ?? '15+' }} Years</div>
-                                <div class="small text-muted fw-semibold">{{ $domainDisplay }} • Kolkata</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <span class="section-kicker"><i class="fa-solid fa-car-burst"></i> {{ __('About Our Portal') }}</span>
-                    <h2 class="section-title">{{ $siteSettings['about_title'] ?? 'Welcome to DEBRUP AUTOMOBILE SOLUTION' }}</h2>
-                    <div class="section-accent-bar mb-3"></div>
-                    <p class="fw-semibold text-primary fs-6 mb-3">
-                        {{ $siteSettings['about_subtitle'] ?? 'Retail & Wholesale Hub for Car, Bus ও Truck Spare Parts in Kolkata, West Bengal.' }}
-                    </p>
-                    <p class="text-muted lh-lg mb-4">
-                        {!! nl2br(e(Str::limit($siteSettings['about_content'] ?? '', 430))) !!}
-                    </p>
-
-                    <div class="row g-3 mb-4">
-                        <div class="col-4">
-                            <div class="p-3 rounded-4 text-center" style="background: #FEF2F2; border: 1px solid #FECACA;">
-                                <div class="fs-4 fw-extrabold text-danger">{{ $siteSettings['about_parts_count'] ?? '2500+' }}</div>
-                                <div class="small fw-semibold text-muted">Genuine Parts</div>
-                            </div>
-                        </div>
-                        <div class="col-4">
-                            <div class="p-3 rounded-4 text-center" style="background: #111318; border: 1px solid #27272A;">
-                                <div class="fs-4 fw-extrabold text-white">{{ $siteSettings['about_clients_count'] ?? '1200+' }}</div>
-                                <div class="small fw-semibold text-white-50">Happy Clients</div>
-                            </div>
-                        </div>
-                        <div class="col-4">
-                            <div class="p-3 rounded-4 text-center" style="background: #F0FDF4; border: 1px solid #BBF7D0;">
-                                <div class="fs-4 fw-extrabold text-success">100%</div>
-                                <div class="small fw-semibold text-muted">Retail & Wholesale</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="d-flex flex-wrap gap-3">
-                        <a href="{{ route('about') }}" class="btn btn-da-royal">
-                            <i class="fa-solid fa-circle-info me-2"></i>{{ __('Learn More') }}
-                        </a>
-                        <a href="https://wa.me/{{ $whatsappClean }}" target="_blank" rel="noopener" class="btn btn-da-whatsapp px-4">
-                            <i class="fa-brands fa-whatsapp me-2"></i>{{ __('WhatsApp Counter') }} ({{ $phoneDisplay }})
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- ================================================================
-         SECTION J: PRODUCT & WORKSHOP GALLERY (With Lightbox)
-         ================================================================ --}}
-    <section class="section-pad section-sky-band">
-        <div class="container">
-            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
-                <div>
-                    <span class="section-kicker"><i class="fa-solid fa-camera-retro"></i> {{ __('Visual Showcase') }}</span>
-                    <h2 class="section-title mb-0">{{ __('Product & Workshop Gallery') }}</h2>
-                    <div class="section-accent-bar"></div>
-                </div>
-                <a href="{{ route('gallery') }}" class="btn btn-outline-primary rounded-pill fw-semibold px-4">
-                    {{ __('Open Full Gallery') }} <i class="fa-solid fa-images ms-1"></i>
-                </a>
-            </div>
-
-            <div class="row g-3">
-                @foreach($galleries as $item)
-                    <div class="col-lg-3 col-md-4 col-6">
-                        <div class="gallery-tile"
-                             data-lightbox-group="home-gallery"
-                             data-lightbox-src="{{ $item->image_url }}"
-                             data-lightbox-caption="{{ $item->title }}{{ $item->caption ? ' — ' . $item->caption : '' }}">
-                            <img src="{{ $item->image_url }}" alt="{{ $item->title }}" loading="lazy">
-                            <div class="gallery-zoom-icon">
-                                <i class="fa-solid fa-magnifying-glass-plus"></i>
-                            </div>
-                            <div class="gallery-tile-overlay">
-                                @if($item->category_label)
-                                    <span class="badge bg-danger text-white align-self-start mb-1" style="font-size:0.68rem;">{{ $item->category_label }}</span>
-                                @endif
-                                <div class="fw-bold small lh-sm">{{ Str::limit($item->title, 44) }}</div>
-                            </div>
-                        </div>
                     </div>
                 @endforeach
             </div>

@@ -38,10 +38,10 @@ Route::get('/contact', [ContactController::class, 'index'])->name('contact.index
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 
 // =========================================================================
-// HOSTINGER SHARED HOSTING SAFE STORAGE FALLBACK ROUTE
-// Serves files from storage/app/public even if public/storage symlink is disabled
+// HOSTINGER SHARED HOSTING SAFE MEDIA & STORAGE ROUTES
+// Serves files from storage/app/public cleanly without relying on symlinks
 // =========================================================================
-Route::get('/storage/{path}', function (string $path) {
+$servePublicStorageFile = function (string $path) {
     $cleanPath = ltrim(str_replace(['..', '\\'], ['', '/'], $path), '/');
     $fullPath = storage_path('app/public/' . $cleanPath);
 
@@ -52,10 +52,36 @@ Route::get('/storage/{path}', function (string $path) {
         abort(404);
     }
 
-    return response()->file($realFile, [
+    $ext = strtolower(pathinfo($realFile, PATHINFO_EXTENSION));
+    $mimeOverrides = [
+        'jpg' => 'image/jpeg',
+        'jpeg' => 'image/jpeg',
+        'png' => 'image/png',
+        'webp' => 'image/webp',
+        'gif' => 'image/gif',
+        'svg' => 'image/svg+xml',
+        'mp4' => 'video/mp4',
+        'm4v' => 'video/mp4',
+        'webm' => 'video/webm',
+        'mov' => 'video/quicktime',
+        'ogg' => 'video/ogg',
+        'ogv' => 'video/ogg',
+    ];
+
+    $headers = [
         'Cache-Control' => 'public, max-age=2592000',
-    ]);
-})->where('path', '.*')->name('storage.fallback');
+        'Accept-Ranges' => 'bytes',
+    ];
+
+    if (isset($mimeOverrides[$ext])) {
+        $headers['Content-Type'] = $mimeOverrides[$ext];
+    }
+
+    return response()->file($realFile, $headers);
+};
+
+Route::get('/media/{path}', $servePublicStorageFile)->where('path', '.*')->name('media.serve');
+Route::get('/storage/{path}', $servePublicStorageFile)->where('path', '.*')->name('storage.fallback');
 
 // =========================================================================
 // ADMIN AUTHENTICATION & PROTECTED DASHBOARD ROUTES

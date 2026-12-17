@@ -25,7 +25,7 @@ class CategoryController extends Controller
             ->firstOrFail();
 
         $query = Product::active()
-            ->with(['category', 'images'])
+            ->with(['category', 'images', 'videos'])
             ->where('category_id', $category->id);
 
         if ($search = trim((string) $request->input('search'))) {

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\MediaStorage;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -47,11 +48,7 @@ class Category extends Model
 
     public function getImageUrlAttribute(): string
     {
-        if ($this->image) {
-            return asset('storage/' . ltrim($this->image, '/'));
-        }
-
-        return asset('storage/seed/hero-engine-studio.jpg');
+        return MediaStorage::url($this->image, 'seed/hero-engine-studio.jpg');
     }
 
     public static function generateUniqueSlug(string $name, ?int $ignoreId = null): string

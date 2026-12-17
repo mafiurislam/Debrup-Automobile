@@ -34,7 +34,7 @@
                     </div>
                     @if(!empty($settings['logo']))
                         <div class="mt-2 d-flex align-items-center gap-3">
-                            <img src="{{ asset('storage/' . ltrim($settings['logo'], '/')) }}" alt="Current Logo" style="max-height:48px;" class="border rounded p-1">
+                            <img src="{{ \App\Support\MediaStorage::url($settings['logo']) }}" alt="Current Logo" style="max-height:48px;" class="border rounded p-1">
                             <div class="form-check small">
                                 <input class="form-check-input" type="checkbox" name="remove_logo" value="1" id="removeLogo">
                                 <label class="form-check-label text-danger" for="removeLogo">Revert to default icon badge</label>
@@ -122,10 +122,48 @@
                 </div>
             </div>
 
-            <!-- Footer & Social Media -->
+            <!-- Social Media Links -->
+            <div class="col-12" id="social-media-links">
+                <div class="admin-card p-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
+                        <div>
+                            <h2 class="h6 text-primary mb-0"><i class="fa-solid fa-share-nodes text-danger me-2"></i>Social Media Links</h2>
+                            <div class="small text-muted">Add your full profile/channel URLs below. These links appear on your website footer and contact page.</div>
+                        </div>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold"><i class="fa-brands fa-facebook text-primary me-1"></i>Facebook Page URL</label>
+                            <input type="text" name="facebook_url" value="{{ old('facebook_url', ($settings['facebook_url'] ?? '') === '#' ? '' : ($settings['facebook_url'] ?? '')) }}" class="form-control" placeholder="https://facebook.com/yourpage">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold"><i class="fa-brands fa-instagram text-danger me-1"></i>Instagram Profile URL</label>
+                            <input type="text" name="instagram_url" value="{{ old('instagram_url', ($settings['instagram_url'] ?? '') === '#' ? '' : ($settings['instagram_url'] ?? '')) }}" class="form-control" placeholder="https://instagram.com/yourprofile">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold"><i class="fa-brands fa-youtube text-danger me-1"></i>YouTube Channel URL</label>
+                            <input type="text" name="youtube_url" value="{{ old('youtube_url', ($settings['youtube_url'] ?? '') === '#' ? '' : ($settings['youtube_url'] ?? '')) }}" class="form-control" placeholder="https://youtube.com/@yourchannel">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold"><i class="fa-brands fa-x-twitter text-dark me-1"></i>X (Twitter) URL</label>
+                            <input type="text" name="twitter_url" value="{{ old('twitter_url', $settings['twitter_url'] ?? '') }}" class="form-control" placeholder="https://x.com/yourhandle">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold"><i class="fa-brands fa-linkedin text-primary me-1"></i>LinkedIn URL</label>
+                            <input type="text" name="linkedin_url" value="{{ old('linkedin_url', $settings['linkedin_url'] ?? '') }}" class="form-control" placeholder="https://linkedin.com/company/yourcompany">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold"><i class="fa-brands fa-whatsapp text-success me-1"></i>WhatsApp Channel / Custom Link (Optional)</label>
+                            <input type="text" name="whatsapp_url" value="{{ old('whatsapp_url', $settings['whatsapp_url'] ?? '') }}" class="form-control" placeholder="Leave blank to auto-use WhatsApp number">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Settings -->
             <div class="col-12">
                 <div class="admin-card p-4">
-                    <h2 class="h6 text-primary mb-3 pb-2 border-bottom"><i class="fa-solid fa-shoe-prints text-warning me-2"></i>Footer & Social Links</h2>
+                    <h2 class="h6 text-primary mb-3 pb-2 border-bottom"><i class="fa-solid fa-shoe-prints text-warning me-2"></i>Footer Content</h2>
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label class="form-label fw-bold small">Footer Short About Text</label>
@@ -133,21 +171,7 @@
                         </div>
                         <div class="col-md-6">
                             <label class="form-label fw-bold small">Copyright Text</label>
-                            <input type="text" name="footer_copyright" value="{{ old('footer_copyright', $settings['footer_copyright'] ?? '') }}" class="form-control mb-3">
-                            <div class="row g-2">
-                                <div class="col-4">
-                                    <label class="form-label small fw-bold">Facebook URL</label>
-                                    <input type="text" name="facebook_url" value="{{ old('facebook_url', $settings['facebook_url'] ?? '#') }}" class="form-control form-control-sm">
-                                </div>
-                                <div class="col-4">
-                                    <label class="form-label small fw-bold">Instagram URL</label>
-                                    <input type="text" name="instagram_url" value="{{ old('instagram_url', $settings['instagram_url'] ?? '#') }}" class="form-control form-control-sm">
-                                </div>
-                                <div class="col-4">
-                                    <label class="form-label small fw-bold">YouTube URL</label>
-                                    <input type="text" name="youtube_url" value="{{ old('youtube_url', $settings['youtube_url'] ?? '#') }}" class="form-control form-control-sm">
-                                </div>
-                            </div>
+                            <input type="text" name="footer_copyright" value="{{ old('footer_copyright', $settings['footer_copyright'] ?? '') }}" class="form-control">
                         </div>
                     </div>
                 </div>

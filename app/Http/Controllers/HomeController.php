@@ -20,35 +20,35 @@ class HomeController extends Controller
 
         $featuredProducts = Product::active()
             ->featured()
-            ->with(['category', 'images'])
+            ->with(['category', 'images', 'videos'])
             ->latest()
             ->take(8)
             ->get();
 
         if ($featuredProducts->isEmpty()) {
             $featuredProducts = Product::active()
-                ->with(['category', 'images'])
+                ->with(['category', 'images', 'videos'])
                 ->latest()
                 ->take(8)
                 ->get();
         }
 
         $latestProducts = Product::active()
-            ->with(['category', 'images'])
+            ->with(['category', 'images', 'videos'])
             ->latest()
             ->take(8)
             ->get();
 
         $popularProducts = Product::active()
             ->popular()
-            ->with(['category', 'images'])
+            ->with(['category', 'images', 'videos'])
             ->orderByDesc('views_count')
             ->take(8)
             ->get();
 
         if ($popularProducts->isEmpty()) {
             $popularProducts = Product::active()
-                ->with(['category', 'images'])
+                ->with(['category', 'images', 'videos'])
                 ->orderByDesc('views_count')
                 ->take(8)
                 ->get();

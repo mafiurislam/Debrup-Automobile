@@ -28,13 +28,20 @@ class DebrupAutomobilePortalTest extends TestCase
         $category = Category::firstOrFail();
 
         $this->get('/')->assertOk()->assertSee('DEBRUP')->assertSee('9433053668');
-        $this->get('/about')->assertOk()->assertSee('DEBRUP AUTOMOBILE');
+        $this->get('/about')->assertOk()->assertSee('DEBRUP AUTOMOBILE')->assertSee('Welcome to DEBRUP AUTOMOBILE SOLUTION');
         $this->get('/products')->assertOk()->assertSee($product->name);
         $this->get('/products/' . $product->slug)->assertOk()->assertSee($product->name)->assertSee('Book Now');
         $this->get('/categories')->assertOk()->assertSee($category->name);
         $this->get('/categories/' . $category->slug)->assertOk()->assertSee($category->name);
         $this->get('/gallery')->assertOk();
-        $this->get('/booking')->assertOk()->assertSee('Confirm Booking Enquiry');
+        $this->get('/booking')->assertOk()->assertSee('Choose an Automobile Part for Booking');
+        $this->get('/booking?product=' . $product->slug)
+            ->assertOk()
+            ->assertSee($product->name)
+            ->assertSee($product->formatted_price)
+            ->assertSee($product->main_image_url)
+            ->assertSee('Confirm Booking')
+            ->assertDontSee('Reserve Your Automobile Part');
         $this->get('/contact')->assertOk()->assertSee('debrupautomobile@gmail.com');
     }
 
@@ -250,8 +257,16 @@ class DebrupAutomobilePortalTest extends TestCase
             ->assertSee('9432430360')
             ->assertSee('Search by Category')
             ->assertSee('Search by Vehicle Type & Popular Makers')
-            ->assertSee('Current Offers')
-            ->assertSee('Brands We Trust');
+            ->assertSee('assets/images/makers/volvo.svg')
+            ->assertSee('assets/images/makers/tata.svg')
+            ->assertSee('vehicle-segment-thumb')
+            ->assertDontSee('Brands We Trust')
+            ->assertDontSee('OEM & Quality Aftermarket Parts')
+            ->assertDontSee('Current Offers & Retail / Wholesale Deals')
+            ->assertDontSee('Popular Spare Parts & Assemblies')
+            ->assertDontSee('Product & Workshop Gallery')
+            ->assertDontSee('About Our Portal')
+            ->assertDontSee('Quick Phone / WhatsApp Order');
 
         $this->get('/language/bn')->assertRedirect();
         $this->get('/')->assertOk()->assertSee('স্পেয়ার পার্টস');
@@ -268,5 +283,144 @@ class DebrupAutomobilePortalTest extends TestCase
 
         $this->get('/products?vehicle_type=car')
             ->assertOk();
+    }
+
+    public function test_media_and_storage_routes_serve_public_assets(): void
+    {
+        $this->get('/media/seed/volvo-engine-real.jpg')->assertOk();
+        $this->get('/storage/seed/volvo-engine-real.jpg')->assertOk();
+        $this->get('/media/../../.env')->assertNotFound();
+    }
+
+    public function test_product_card_renders_three_points_quantity_and_uploaded_video(): void
+    {
+        Storage::fake('public');
+        $admin = User::where('username', 'admin12345')->firstOrFail();
+        $category = Category::firstOrFail();
+
+        $fiveImages = [];
+        for ($i = 1; $i <= 5; $i++) {
+            $fiveImages[] = UploadedFile::fake()->create("part_{$i}.jpg", 100, 'image/jpeg');
+        }
+        $video = UploadedFile::fake()->create('part_demo.mp4', 500, 'video/mp4');
+
+        $this->actingAs($admin)
+            ->post(route('admin.products.store'), [
+                'name' => 'Volvo Compact Air Compressor',
+                'category_id' => $category->id,
+                'description_point_1' => 'Genuine Volvo FMX air compressor',
+                'description_point_2' => 'High thermal pressure tested',
+                'description_point_3' => 'Ready for immediate counter dispatch',
+                'details' => 'Full technical specifications for Volvo FMX air compressor.',
+                'price' => 31500,
+                'stock_quantity' => 17,
+                'status' => 'active',
+                'is_featured' => 1,
+                'images' => $fiveImages,
+                'videos' => [$video],
+            ])
+            ->assertRedirect(route('admin.products.index'));
+
+        $product = Product::where('name', 'Volvo Compact Air Compressor')
+            ->with(['images', 'videos'])
+            ->firstOrFail();
+
+        $this->assertEquals(17, $product->stock_quantity);
+        $this->assertCount(1, $product->videos);
+        Storage::disk('public')->assertExists($product->videos->first()->video_path);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('col-lg-4 col-md-6 col-6')
+            ->assertSee('seed/debrup-logo.png')
+            ->assertDontSee('class="brand-title"')
+            ->assertDontSee('class="brand-subtitle"')
+            ->assertSee('Volvo Compact Air Compressor')
+            ->assertSee('Genuine Volvo FMX air compressor')
+            ->assertSee('High thermal pressure tested')
+            ->assertSee('Ready for immediate counter dispatch')
+            ->assertSee('Qty: 17')
+            ->assertSee('data-product-slider')
+            ->assertSee('data-slide-prev')
+            ->assertSee('data-slide-next')
+            ->assertSee('data-hero-parts-slider')
+            ->assertSee('hero-single-part-fader')
+            ->assertDontSee('hero-parts-showcase')
+            ->assertSee('col-xl-3 col-lg-4 col-md-6 col-6')
+            ->assertSee($product->videos->first()->video_url);
+
+        $this->get('/products')
+            ->assertOk()
+            ->assertDontSee('banner-parts-marquee-track')
+            ->assertSee('col-xl-3 col-lg-4 col-md-6 col-6');
+
+        $this->get(route('products.show', $product->slug))
+            ->assertOk()
+            ->assertSee('Available (17 Units)')
+            ->assertSee($product->videos->first()->video_url)
+            ->assertDontSee('Full Product Details')
+            ->assertDontSee('Product Image Gallery')
+            ->assertDontSee('Related Products')
+            ->assertDontSee('More Automobile Parts');
+
+        // Delete video during update and verify cleanup
+        $videoId = $product->videos->first()->id;
+        $videoPath = $product->videos->first()->video_path;
+
+        $this->actingAs($admin)
+            ->put(route('admin.products.update', $product), [
+                'name' => 'Volvo Compact Air Compressor',
+                'category_id' => $category->id,
+                'description_point_1' => 'Genuine Volvo FMX air compressor',
+                'description_point_2' => 'High thermal pressure tested',
+                'description_point_3' => 'Ready for immediate counter dispatch',
+                'details' => 'Full technical specifications.',
+                'price' => 31500,
+                'stock_quantity' => 12,
+                'status' => 'active',
+                'delete_videos' => [$videoId],
+            ])
+            ->assertRedirect(route('admin.products.edit', $product));
+
+        $product->refresh();
+        $this->assertEquals(12, $product->stock_quantity);
+        $this->assertCount(0, $product->videos);
+        Storage::disk('public')->assertMissing($videoPath);
+    }
+
+    public function test_admin_can_configure_social_media_links_and_they_render_on_website(): void
+    {
+        $admin = User::where('username', 'admin12345')->firstOrFail();
+
+        $this->actingAs($admin)
+            ->post(route('admin.settings.update'), [
+                'site_name' => 'DEBRUP AUTOMOBILE SOLUTION',
+                'site_short_name' => 'DEBRUP AUTOMOBILE',
+                'email' => 'debrupautomobile@gmail.com',
+                'phone' => '9433053668',
+                'whatsapp_number' => '919433053668',
+                'facebook_url' => 'facebook.com/debrupauto',
+                'instagram_url' => 'https://instagram.com/debrupauto',
+                'youtube_url' => 'youtube.com/@debrupauto',
+                'twitter_url' => 'x.com/debrupauto',
+                'linkedin_url' => 'https://linkedin.com/company/debrupauto',
+            ])
+            ->assertRedirect();
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('https://facebook.com/debrupauto')
+            ->assertSee('https://instagram.com/debrupauto')
+            ->assertSee('https://youtube.com/@debrupauto')
+            ->assertSee('https://x.com/debrupauto')
+            ->assertSee('https://linkedin.com/company/debrupauto');
+
+        $this->get('/contact')
+            ->assertOk()
+            ->assertSee('https://facebook.com/debrupauto')
+            ->assertSee('https://instagram.com/debrupauto')
+            ->assertSee('https://youtube.com/@debrupauto')
+            ->assertSee('https://x.com/debrupauto')
+            ->assertSee('https://linkedin.com/company/debrupauto');
     }
 }

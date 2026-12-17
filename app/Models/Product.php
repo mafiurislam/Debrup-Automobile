@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\MediaStorage;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -20,8 +21,12 @@ class Product extends Model
         'sku',
         'vehicle_compatibility',
         'short_description',
+        'description_point_1',
+        'description_point_2',
+        'description_point_3',
         'details',
         'price',
+        'stock_quantity',
         'featured_image',
         'status',
         'is_featured',
@@ -33,6 +38,7 @@ class Product extends Model
     {
         return [
             'price' => 'decimal:2',
+            'stock_quantity' => 'integer',
             'is_featured' => 'boolean',
             'is_popular' => 'boolean',
             'views_count' => 'integer',
@@ -47,6 +53,11 @@ class Product extends Model
     public function images(): HasMany
     {
         return $this->hasMany(ProductImage::class)->orderByDesc('is_featured')->orderBy('sort_order')->orderBy('id');
+    }
+
+    public function videos(): HasMany
+    {
+        return $this->hasMany(ProductVideo::class)->orderBy('sort_order')->orderBy('id');
     }
 
     public function bookings(): HasMany
@@ -72,7 +83,7 @@ class Product extends Model
     public function getMainImageUrlAttribute(): string
     {
         if ($this->featured_image) {
-            return asset('storage/' . ltrim($this->featured_image, '/'));
+            return MediaStorage::url($this->featured_image, 'seed/part-engine-1.jpg');
         }
 
         $firstImage = $this->relationLoaded('images')
@@ -83,7 +94,35 @@ class Product extends Model
             return $firstImage->image_url;
         }
 
-        return asset('storage/seed/part-engine-1.jpg');
+        return MediaStorage::url('seed/part-engine-1.jpg');
+    }
+
+    public function getCardPointsAttribute(): array
+    {
+        $points = array_values(array_filter([
+            trim((string) $this->description_point_1),
+            trim((string) $this->description_point_2),
+            trim((string) $this->description_point_3),
+        ], fn (string $v) => $v !== ''));
+
+        if (count($points) > 0) {
+            return array_slice($points, 0, 3);
+        }
+
+        // Graceful fallback for legacy records created before 3-point fields existed
+        $raw = preg_split('/[\r\n•]+|[.;,]\s+/', trim((string) $this->short_description)) ?: [];
+        $fallback = [];
+        foreach ($raw as $part) {
+            $clean = trim($part, " \t\n\r\0\x0B•-");
+            if ($clean !== '') {
+                $fallback[] = Str::limit($clean, 60);
+            }
+            if (count($fallback) === 3) {
+                break;
+            }
+        }
+
+        return $fallback;
     }
 
     public function getFormattedPriceAttribute(): string

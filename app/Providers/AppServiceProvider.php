@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\Booking;
 use App\Models\Category;
 use App\Models\ContactMessage;
+use App\Models\Product;
 use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Pagination\Paginator;
@@ -31,11 +32,13 @@ class AppServiceProvider extends ServiceProvider
         }
 
         View::composer('*', function ($view) {
-            static $shared = null;
+            $request = request();
+            $shared = $request->attributes->get('_portal_shared');
 
             if ($shared === null) {
                 $settings = Setting::allAsMap();
                 $navCategories = collect();
+                $bannerParts = collect();
                 $pendingBookingsCount = 0;
                 $unreadMessagesCount = 0;
 
@@ -43,6 +46,14 @@ class AppServiceProvider extends ServiceProvider
                     if (Schema::hasTable('categories')) {
                         $navCategories = Category::active()
                             ->withCount(['activeProducts'])
+                            ->get();
+                    }
+                    if (Schema::hasTable('products')) {
+                        $bannerParts = Product::active()
+                            ->with('images')
+                            ->orderByDesc('is_featured')
+                            ->latest()
+                            ->take(10)
                             ->get();
                     }
                     if (Schema::hasTable('bookings')) {
@@ -58,9 +69,11 @@ class AppServiceProvider extends ServiceProvider
                 $shared = [
                     'siteSettings' => $settings,
                     'navCategories' => $navCategories,
+                    'bannerParts' => $bannerParts,
                     'pendingBookingsCount' => $pendingBookingsCount,
                     'unreadMessagesCount' => $unreadMessagesCount,
                 ];
+                $request->attributes->set('_portal_shared', $shared);
             }
 
             $view->with($shared);
@@ -113,13 +126,21 @@ class AppServiceProvider extends ServiceProvider
         $sqlitePath = $isSqlite ? config('database.connections.sqlite.database') : null;
         $sqliteReady = ! $isSqlite || $sqlitePath === ':memory:' || (is_string($sqlitePath) && is_file($sqlitePath) && filesize($sqlitePath) > 0);
 
-        if (is_file($marker) && $sqliteReady) {
+        $needsSchemaUpdate = false;
+        try {
+            $needsSchemaUpdate = ! Schema::hasTable('product_videos') || ! Schema::hasColumn('products', 'stock_quantity');
+        } catch (\Throwable) {
+            $needsSchemaUpdate = true;
+        }
+
+        if (is_file($marker) && $sqliteReady && ! $needsSchemaUpdate) {
             return;
         }
 
         $directories = [
             database_path(),
             storage_path('app/public/products'),
+            storage_path('app/public/products/videos'),
             storage_path('app/public/categories'),
             storage_path('app/public/banners'),
             storage_path('app/public/gallery'),
@@ -144,7 +165,7 @@ class AppServiceProvider extends ServiceProvider
 
         try {
             $sqliteReady = ! $isSqlite || $sqlitePath === ':memory:' || (is_string($sqlitePath) && is_file($sqlitePath) && filesize($sqlitePath) > 0);
-            if (is_file($marker) && $sqliteReady) {
+            if (is_file($marker) && $sqliteReady && ! $needsSchemaUpdate) {
                 return;
             }
 
@@ -158,12 +179,17 @@ class AppServiceProvider extends ServiceProvider
                 }
             }
 
-            if (! Schema::hasTable('users') || ! Schema::hasTable('banners') || ! Schema::hasTable('products') || ! Schema::hasTable('settings')) {
+            if (! Schema::hasTable('users') || ! Schema::hasTable('banners') || ! Schema::hasTable('products') || ! Schema::hasTable('settings') || ! Schema::hasTable('product_videos') || ! Schema::hasColumn('products', 'stock_quantity')) {
                 Artisan::call('migrate', ['--force' => true]);
             }
 
             if (Schema::hasTable('users') && User::query()->count() === 0) {
                 Artisan::call('db:seed', ['--force' => true]);
+            } elseif ($needsSchemaUpdate && Schema::hasTable('settings')) {
+                if (trim((string) Setting::getValue('logo', '')) === '') {
+                    Setting::setValue('logo', 'seed/debrup-logo.png', 'general');
+                }
+                Artisan::call('view:clear');
             }
 
             if (! file_exists(public_path('storage'))) {

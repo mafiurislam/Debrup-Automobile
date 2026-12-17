@@ -11,7 +11,7 @@ class ProductController extends Controller
 {
     public function index(Request $request): View
     {
-        $query = Product::active()->with(['category', 'images']);
+        $query = Product::active()->with(['category', 'images', 'videos']);
 
         if ($search = trim((string) $request->input('search'))) {
             $query->where(function ($q) use ($search) {
@@ -81,32 +81,12 @@ class ProductController extends Controller
     public function show(string $slug): View
     {
         $product = Product::active()
-            ->with(['category', 'images'])
+            ->with(['category', 'images', 'videos'])
             ->where('slug', $slug)
             ->firstOrFail();
 
         $product->increment('views_count');
 
-        $relatedProducts = Product::active()
-            ->with(['category', 'images'])
-            ->where('category_id', $product->category_id)
-            ->where('id', '!=', $product->id)
-            ->latest()
-            ->take(4)
-            ->get();
-
-        $moreProducts = Product::active()
-            ->with(['category', 'images'])
-            ->where('id', '!=', $product->id)
-            ->whereNotIn('id', $relatedProducts->pluck('id'))
-            ->inRandomOrder()
-            ->take(4)
-            ->get();
-
-        return view('frontend.products.show', compact(
-            'product',
-            'relatedProducts',
-            'moreProducts'
-        ));
+        return view('frontend.products.show', compact('product'));
     }
 }

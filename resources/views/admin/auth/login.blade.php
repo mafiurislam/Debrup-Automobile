@@ -64,9 +64,13 @@
 <body>
     <div class="login-card">
         <div class="login-header">
-            <div class="login-badge">
-                <i class="fa-solid fa-gears"></i>
-            </div>
+            @if(!empty($siteSettings['logo']))
+                <img src="{{ \App\Support\MediaStorage::url($siteSettings['logo']) }}" alt="Logo" style="height:64px;width:auto;max-width:250px;object-fit:contain;border-radius:14px;background:#fff;padding:6px 12px;margin-bottom:14px;box-shadow:0 10px 24px rgba(0,0,0,0.28);">
+            @else
+                <div class="login-badge">
+                    <i class="fa-solid fa-gears"></i>
+                </div>
+            @endif
             <h1 class="h4 fw-bold mb-1" style="font-family:'Plus Jakarta Sans',sans-serif;">DEBRUP AUTOMOBILE</h1>
             <div class="small text-warning fw-semibold">Administrator Control Panel</div>
         </div>

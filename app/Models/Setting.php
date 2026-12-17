@@ -51,6 +51,20 @@ class Setting extends Model
         Cache::forget('site_settings_map');
     }
 
+    public static function normalizeUrl(?string $value): string
+    {
+        $trimmed = trim((string) $value);
+        if ($trimmed === '' || $trimmed === '#') {
+            return '';
+        }
+
+        if (preg_match('#^https?://#i', $trimmed)) {
+            return $trimmed;
+        }
+
+        return 'https://' . ltrim($trimmed, '/');
+    }
+
     public static function defaults(): array
     {
         return [
@@ -58,7 +72,7 @@ class Setting extends Model
             'site_short_name' => 'DEBRUP AUTOMOBILE',
             'site_tagline' => 'Retail & Wholesale • Car, Bus & Truck Spare Parts',
             'domain' => 'debrupautomobile.com',
-            'logo' => '',
+            'logo' => 'seed/debrup-logo.png',
             'email' => 'debrupautomobile@gmail.com',
             'phone' => '9433053668',
             'whatsapp_number' => '919433053668',
@@ -79,6 +93,9 @@ class Setting extends Model
             'facebook_url' => '#',
             'instagram_url' => '#',
             'youtube_url' => '#',
+            'twitter_url' => '',
+            'linkedin_url' => '',
+            'whatsapp_url' => '',
         ];
     }
 }
